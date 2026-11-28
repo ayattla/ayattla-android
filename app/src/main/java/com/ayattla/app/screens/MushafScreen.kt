@@ -16,6 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -66,6 +67,7 @@ fun MushafScreen(nav: NavHostController, startPage: Int) {
     val current = pager.currentPage + 1
     val first = remember(current) { content.page(current).firstOrNull() }
     var selected by remember { mutableStateOf<com.ayattla.app.data.Ayah?>(null) }
+    var showIndex by remember { mutableStateOf(false) }
 
     LaunchedEffect(current) {
         first?.let { prefs.setLastRead(it.surah, it.ayah) }
@@ -85,6 +87,7 @@ fun MushafScreen(nav: NavHostController, startPage: Int) {
     androidx.compose.runtime.DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
     Column(Modifier.fillMaxSize().background(MushafColors.backdrop()).statusBarsPadding()) {
         AppTopBar(first?.let { "سورة ${content.surah(it.surah).shortName}" } ?: "المصحف", onBack = { nav.popBackStack() }) {
+            IconButton(onClick = { showIndex = true }) { Icon(Icons.AutoMirrored.Filled.MenuBook, "فهرس المصحف") }
             MushafThemeButton()
             // Play from the top of the page, or pause/resume what is already playing.
             if (Recitation.current != null) IconButton(onClick = { Recitation.toggle() }) {
@@ -146,6 +149,7 @@ fun MushafScreen(nav: NavHostController, startPage: Int) {
             }
         }
         selected?.let { a -> MushafAyahSheet(a, nav, reciter) { selected = null } }
+        if (showIndex) MushafIndexSheet(current, onPage = { p -> showIndex = false; scope.launch { pager.scrollToPage(p - 1) } }) { showIndex = false }
         if (showMarks) androidx.compose.material3.ModalBottomSheet(onDismissRequest = { showMarks = false }) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
                 Text("علاماتي", style = MaterialTheme.typography.titleLarge, color = b.ink)

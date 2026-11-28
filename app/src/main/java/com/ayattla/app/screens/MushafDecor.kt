@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -153,5 +154,59 @@ fun SurahBanner(surah: Surah, modifier: Modifier = Modifier) {
         val place = when (surah.revelation?.lowercase()) { "meccan", "makkah", "mecca", "مكية" -> "مكية"; "medinan", "madinah", "medina", "مدنية" -> "مدنية"; else -> null }
         Text(listOfNotNull(place, "آياتها ${surah.ayahCount}").joinToString(" · "), style = MaterialTheme.typography.labelMedium, color = gold,
             textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
+    }
+}
+
+/**
+ * «الفهرس» of the mushaf: jump to a surah, a juz or a page number, like the index of a printed mushaf.
+ */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@androidx.compose.runtime.Composable
+fun MushafIndexSheet(current: Int, onPage: (Int) -> Unit, onDismiss: () -> Unit) {
+    val b = com.ayattla.app.ui.theme.LocalBrand.current
+    val content = com.ayattla.app.LocalContent.current
+    var tab by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableIntStateOf(0) }
+    var pageText by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("") }
+    val surahs = androidx.compose.runtime.remember { (1..114).map { s -> Triple(s, content.surah(s).shortName, content.ayah(s, 1)?.page ?: 1) } }
+    val currentJuz = MushafMarks.juzOf(current)
+    androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDismiss) {
+        androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+            androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+                androidx.compose.material3.OutlinedTextField(
+                    pageText, { pageText = it.filter(Char::isDigit).take(3) }, androidx.compose.ui.Modifier.weight(1f),
+                    label = { androidx.compose.material3.Text("رقم الصفحة (1 إلى 604)") }, singleLine = true,
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number),
+                )
+                val n = pageText.toIntOrNull()
+                com.ayattla.app.ui.components.BrandButton("اذهب", enabled = n != null && n in 1..604) { n?.let(onPage) }
+            }
+            androidx.compose.material3.TabRow(tab, androidx.compose.ui.Modifier.padding(top = 8.dp)) {
+                androidx.compose.material3.Tab(tab == 0, { tab = 0 }, text = { androidx.compose.material3.Text("السور") })
+                androidx.compose.material3.Tab(tab == 1, { tab = 1 }, text = { androidx.compose.material3.Text("الأجزاء") })
+            }
+            androidx.compose.foundation.lazy.LazyColumn(androidx.compose.ui.Modifier.fillMaxWidth().heightIn(max = 460.dp)) {
+                if (tab == 0) items(surahs.size) { i ->
+                    val (s, name, page) = surahs[i]
+                    IndexRow("${s}. سورة $name", "صفحة $page", page <= current && (surahs.getOrNull(i + 1)?.third ?: 605) > current) { onPage(page) }
+                } else items(30) { i ->
+                    val j = i + 1
+                    val (from, _) = MushafMarks.juzPages(j)
+                    IndexRow("الجزء $j", "صفحة $from", j == currentJuz) { onPage(from) }
+                }
+            }
+            androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(16.dp))
+        }
+    }
+}
+
+@androidx.compose.runtime.Composable
+private fun IndexRow(title: String, sub: String, here: Boolean, onClick: () -> Unit) {
+    val b = com.ayattla.app.ui.theme.LocalBrand.current
+    androidx.compose.foundation.layout.Row(
+        androidx.compose.ui.Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(onClick = onClick).padding(horizontal = 8.dp),
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+    ) {
+        androidx.compose.material3.Text(title, style = androidx.compose.material3.MaterialTheme.typography.bodyLarge, color = if (here) b.primaryInk else b.ink, modifier = androidx.compose.ui.Modifier.weight(1f))
+        androidx.compose.material3.Text(if (here) "أنت هنا" else sub, style = androidx.compose.material3.MaterialTheme.typography.labelMedium, color = if (here) b.primaryInk else b.muted)
     }
 }
