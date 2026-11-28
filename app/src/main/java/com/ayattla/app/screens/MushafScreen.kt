@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -72,13 +73,23 @@ fun MushafScreen(nav: NavHostController, startPage: Int) {
         kotlinx.coroutines.delay(2000); com.ayattla.app.data.Journey.load(ctx); com.ayattla.app.data.Journey.readPage(current)
     }
 
+    // While listening, the page follows the reciter, like the leading mushaf apps.
+    LaunchedEffect(Recitation.current) {
+        val k = Recitation.current?.split(':')?.mapNotNull { it.toIntOrNull() } ?: return@LaunchedEffect
+        val p = if (k.size == 2) content.ayah(k[0], k[1])?.page else null
+        if (p != null && p != current) pager.animateScrollToPage(p - 1)
+    }
+
     // Reading the mushaf keeps the screen awake, like the leading mushaf apps.
     val view = androidx.compose.ui.platform.LocalView.current
     androidx.compose.runtime.DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
     Column(Modifier.fillMaxSize().background(MushafColors.backdrop()).statusBarsPadding()) {
         AppTopBar(first?.let { "سورة ${content.surah(it.surah).shortName}" } ?: "المصحف", onBack = { nav.popBackStack() }) {
             MushafThemeButton()
-            IconButton(onClick = { first?.let { Recitation.play(ctx, content, reciter, it.surah, it.ayah, continuous = true) } }) { Icon(Icons.Filled.PlayArrow, "استمع من أول الصفحة") }
+            // Play from the top of the page, or pause/resume what is already playing.
+            if (Recitation.current != null) IconButton(onClick = { Recitation.toggle() }) {
+                Icon(if (Recitation.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow, if (Recitation.isPlaying) "إيقاف مؤقت" else "استئناف")
+            } else IconButton(onClick = { first?.let { Recitation.play(ctx, content, reciter, it.surah, it.ayah, continuous = true) } }) { Icon(Icons.Filled.PlayArrow, "استمع من أول الصفحة") }
         }
         HorizontalPager(state = pager, modifier = Modifier.weight(1f), beyondViewportPageCount = 1, key = { it }) { index ->
             val page = index + 1
