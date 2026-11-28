@@ -437,7 +437,7 @@ fun ReaderScreen(nav: NavHostController, surahId: Int, startAyah: Int) {
 }
 
 @Composable
-private fun SheetAction(icon: ImageVector, label: String, onClick: () -> Unit) {
+internal fun SheetAction(icon: ImageVector, label: String, onClick: () -> Unit) {
     val b = LocalBrand.current
     Row(Modifier.fillMaxWidth().clip(SmallShape).clickable(onClick = onClick).padding(vertical = 12.dp, horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(icon, null, tint = b.goldInk)
