@@ -205,13 +205,15 @@ fun NotificationsScreen(nav: NavHostController) {
             // The khatma, hifz and daily-goal reminders can follow a prayer instead of a fixed time.
             val pr = com.ayattla.app.calc.Prayer.entries
             val usual = com.ayattla.app.data.ReadingClock.reminderMinute(androidx.compose.ui.platform.LocalContext.current)
-            val wirdName = if (cfg.wirdAfter == -2) (usual?.let { "قبل وقت قراءتك المعتاد · ${clock(it)}" } ?: "وقت قراءتك المعتاد (يتعلمه التطبيق بعد 3 جلسات قراءة)")
+            // Until the usual time is learned, the own times stay visible and are the ones used.
+            val wirdName = if (cfg.wirdAfter == -2) usual?.let { "قبل وقت قراءتك المعتاد · ${clock(it)}" }
                 else pr.getOrNull(cfg.wirdAfter)?.takeIf { it.isPrayer }?.let { "بعد ${it.title} بـ20 دقيقة" }
             if (cfg.khatma || cfg.hifz || cfg.journey) Choices(
                 "وقت تذكيرات الورد",
                 listOf(-1 to "بوقت محدد", -2 to "وقت قراءتي المعتاد") + pr.filter { it.isPrayer }.map { it.ordinal to "بعد ${it.title}" },
                 cfg.wirdAfter,
             ) { v -> set { it.copy(wirdAfter = v) } }
+            if (cfg.wirdAfter == -2 && usual == null) Text("يتعلم التطبيق وقت قراءتك بعد 3 جلسات في المصحف، وإلى ذلك الحين يذكرك بالأوقات اللي تحت", style = MaterialTheme.typography.bodySmall, color = LocalBrand.current.muted, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
             SwitchRow("ورد الختمة", "${wirdName ?: clock(cfg.khatmaAt)} · عند وجود خطة ختمة ولم تُتم ورد اليوم", cfg.khatma) { v -> set { it.copy(khatma = v) } }
             if (cfg.khatma && wirdName == null) TimeButton("الوقت", cfg.khatmaAt) { v -> set { it.copy(khatmaAt = v) } }
             SwitchRow("الحفظ والمراجعة", "${wirdName ?: clock(cfg.hifzAt)} · عند وجود خطة حفظ", cfg.hifz) { v -> set { it.copy(hifz = v) } }
