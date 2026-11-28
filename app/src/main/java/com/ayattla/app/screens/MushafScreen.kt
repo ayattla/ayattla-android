@@ -16,6 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -86,7 +87,7 @@ fun MushafScreen(nav: NavHostController, startPage: Int) {
     androidx.compose.runtime.DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
     Column(Modifier.fillMaxSize().background(MushafColors.backdrop()).statusBarsPadding()) {
         AppTopBar(first?.let { "سورة ${content.surah(it.surah).shortName}" } ?: "المصحف", onBack = { nav.popBackStack() }) {
-            IconButton(onClick = { showIndex = true }) { Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.MenuBook, "فهرس المصحف") }
+            IconButton(onClick = { showIndex = true }) { Icon(Icons.AutoMirrored.Filled.MenuBook, "فهرس المصحف") }
             MushafThemeButton()
             // Play from the top of the page, or pause/resume what is already playing.
             if (Recitation.current != null) IconButton(onClick = { Recitation.toggle() }) {
