@@ -39,6 +39,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
@@ -63,6 +64,7 @@ fun MushafScreen(nav: NavHostController, startPage: Int) {
     val pager = rememberPagerState(initialPage = (startPage - 1).coerceIn(0, KhatmaPlan.PAGES - 1)) { KhatmaPlan.PAGES }
     val current = pager.currentPage + 1
     val first = remember(current) { content.page(current).firstOrNull() }
+    var selected by remember { mutableStateOf<com.ayattla.app.data.Ayah?>(null) }
 
     LaunchedEffect(current) {
         first?.let { prefs.setLastRead(it.surah, it.ayah) }
@@ -97,7 +99,10 @@ fun MushafScreen(nav: NavHostController, startPage: Int) {
                         val text = buildAnnotatedString {
                             list.forEachIndexed { i, a ->
                                 val playing = Recitation.current == a.key
-                                withStyle(SpanStyle(background = if (playing) b.tint else androidx.compose.ui.graphics.Color.Transparent)) { append(a.text) }
+                                // Tap an ayah for its tafsir and actions (same sheet idea as the leading mushaf apps).
+                                withLink(androidx.compose.ui.text.LinkAnnotation.Clickable("ayah:${a.key}") { selected = a }) {
+                                    withStyle(SpanStyle(background = if (playing || selected?.key == a.key) b.tint else androidx.compose.ui.graphics.Color.Transparent)) { append(a.text) }
+                                }
                                 withStyle(SpanStyle(color = b.goldInk)) { append(" " + Num.ayahMark(a.ayah)) }
                                 if (i < list.size - 1) append(" ")
                             }
@@ -129,6 +134,7 @@ fun MushafScreen(nav: NavHostController, startPage: Int) {
                 IconButton(onClick = { showMarks = true }) { Icon(Icons.AutoMirrored.Outlined.List, "علاماتي") }
             }
         }
+        selected?.let { a -> MushafAyahSheet(a, nav, reciter) { selected = null } }
         if (showMarks) androidx.compose.material3.ModalBottomSheet(onDismissRequest = { showMarks = false }) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
                 Text("علاماتي", style = MaterialTheme.typography.titleLarge, color = b.ink)
