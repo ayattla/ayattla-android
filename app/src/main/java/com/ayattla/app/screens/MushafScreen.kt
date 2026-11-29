@@ -16,6 +16,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -73,6 +75,10 @@ fun MushafScreen(nav: NavHostController, startPage: Int) {
     val first = remember(current) { content.page(current).firstOrNull() }
     var selected by remember { mutableStateOf<com.ayattla.app.data.Ayah?>(null) }
     var showIndex by remember { mutableStateOf(false) }
+    // Memorization test: the ayat are hidden and each tap reveals one, in order of your choosing.
+    var hideText by remember { mutableStateOf(false) }
+    var revealed by remember { mutableStateOf(setOf<String>()) }
+    LaunchedEffect(current, hideText) { revealed = emptySet() }
 
     LaunchedEffect(current) {
         first?.let { prefs.setLastRead(it.surah, it.ayah) }
@@ -93,6 +99,7 @@ fun MushafScreen(nav: NavHostController, startPage: Int) {
     Column(Modifier.fillMaxSize().background(MushafColors.backdrop()).statusBarsPadding()) {
         AppTopBar(first?.let { "سورة ${content.surah(it.surah).shortName}" } ?: "المصحف", onBack = { nav.popBackStack() }) {
             IconButton(onClick = { showIndex = true }) { Icon(Icons.AutoMirrored.Filled.MenuBook, "فهرس المصحف") }
+            IconButton(onClick = { hideText = !hideText }) { Icon(if (hideText) Icons.Filled.Visibility else Icons.Filled.VisibilityOff, if (hideText) "أظهر الآيات" else "أخف الآيات لاختبار الحفظ") }
             MushafThemeButton()
             // Play from the top of the page, or pause/resume what is already playing.
             if (Recitation.current != null) IconButton(onClick = { Recitation.toggle() }) {
@@ -119,13 +126,21 @@ fun MushafScreen(nav: NavHostController, startPage: Int) {
                             list.forEachIndexed { i, a ->
                                 val playing = Recitation.current == a.key
                                 // Tap an ayah for its tafsir and actions (same sheet idea as the leading mushaf apps).
-                                withLink(androidx.compose.ui.text.LinkAnnotation.Clickable("ayah:${a.key}") { selected = a }) {
-                                    withStyle(SpanStyle(background = if (playing || selected?.key == a.key) b.tint else androidx.compose.ui.graphics.Color.Transparent)) { append(a.text) }
+                                val hidden = hideText && a.key !in revealed
+                                withLink(androidx.compose.ui.text.LinkAnnotation.Clickable("ayah:${a.key}") { if (hidden) revealed = revealed + a.key else selected = a }) {
+                                    withStyle(
+                                        if (hidden) SpanStyle(color = androidx.compose.ui.graphics.Color.Transparent, background = b.tint)
+                                        else SpanStyle(background = if (playing || selected?.key == a.key) b.tint else androidx.compose.ui.graphics.Color.Transparent)
+                                    ) { append(a.text) }
                                 }
                                 withStyle(SpanStyle(color = b.goldInk)) { append(" " + Num.ayahMark(a.ayah)) }
                                 if (i < list.size - 1) append(" ")
                             }
                         }
+                        if (hideText) Text(
+                            if (revealed.size == list.size) "أحسنت، ظهرت كل آيات الصفحة" else "الآيات مخفية: اقرأ من حفظك ثم اضغط على الآية لتظهر (${revealed.size} من ${list.size})",
+                            style = MaterialTheme.typography.labelMedium, color = b.primaryInk, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                        )
                         Text(
                             text, fontFamily = Fonts.quran, fontSize = (prefs.quranFontSize - 2).sp, lineHeight = ((prefs.quranFontSize - 2) * 1.95f).sp,
                             color = MushafColors.ink(), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
