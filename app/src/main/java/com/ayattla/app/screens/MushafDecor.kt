@@ -167,6 +167,8 @@ fun MushafIndexSheet(current: Int, onPage: (Int) -> Unit, onDismiss: () -> Unit)
     val content = com.ayattla.app.LocalContent.current
     var tab by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableIntStateOf(0) }
     var pageText by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("") }
+    var query by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("") }
+    val found = androidx.compose.runtime.remember(query) { if (query.trim().length < 2) emptyList() else content.search(query.trim(), 50).filter { it.page != null } }
     val surahs = androidx.compose.runtime.remember { (1..114).map { s -> Triple(s, content.surah(s).shortName, content.ayah(s, 1)?.page ?: 1) } }
     val currentJuz = MushafMarks.juzOf(current)
     androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDismiss) {
@@ -180,6 +182,20 @@ fun MushafIndexSheet(current: Int, onPage: (Int) -> Unit, onDismiss: () -> Unit)
                 val n = pageText.toIntOrNull()
                 com.ayattla.app.ui.components.BrandButton("اذهب", enabled = n != null && n in 1..604) { n?.let(onPage) }
             }
+            // Search the Quran text and jump to the page of an ayah.
+            androidx.compose.material3.OutlinedTextField(
+                query, { query = it }, androidx.compose.ui.Modifier.fillMaxWidth().padding(top = 6.dp),
+                label = { androidx.compose.material3.Text("ابحث بكلمة من الآية") }, singleLine = true,
+            )
+            if (query.trim().length >= 2) {
+                androidx.compose.material3.Text(if (found.isEmpty()) "ما فيه نتائج" else "${found.size} نتيجة", style = androidx.compose.material3.MaterialTheme.typography.labelMedium, color = b.muted, modifier = androidx.compose.ui.Modifier.padding(vertical = 6.dp))
+                androidx.compose.foundation.lazy.LazyColumn(androidx.compose.ui.Modifier.fillMaxWidth().heightIn(max = 460.dp)) {
+                    items(found.size) { i ->
+                        val a = found[i]
+                        IndexRow(a.text.take(70) + if (a.text.length > 70) "…" else "", "${content.surah(a.surah).shortName} ${a.ayah} · صفحة ${a.page}", false) { onPage(a.page!!) }
+                    }
+                }
+            } else {
             androidx.compose.material3.TabRow(tab, androidx.compose.ui.Modifier.padding(top = 8.dp)) {
                 androidx.compose.material3.Tab(tab == 0, { tab = 0 }, text = { androidx.compose.material3.Text("السور") })
                 androidx.compose.material3.Tab(tab == 1, { tab = 1 }, text = { androidx.compose.material3.Text("الأجزاء") })
@@ -193,6 +209,7 @@ fun MushafIndexSheet(current: Int, onPage: (Int) -> Unit, onDismiss: () -> Unit)
                     val (from, _) = MushafMarks.juzPages(j)
                     IndexRow("الجزء $j", "صفحة $from", j == currentJuz) { onPage(from) }
                 }
+            }
             }
             androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(16.dp))
         }
