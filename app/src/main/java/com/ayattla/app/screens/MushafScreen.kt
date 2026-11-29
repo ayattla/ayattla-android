@@ -63,7 +63,12 @@ fun MushafScreen(nav: NavHostController, startPage: Int) {
     val prefs = LocalPrefs.current
     val ctx = LocalContext.current
     val reciter = rememberReciter()
-    val pager = rememberPagerState(initialPage = (startPage - 1).coerceIn(0, KhatmaPlan.PAGES - 1)) { KhatmaPlan.PAGES }
+    // Page 0 means "where I stopped": the page of the last ayah read (in the mushaf or the reader).
+    val openAt = remember(startPage) {
+        if (startPage > 0) startPage
+        else prefs.lastRead?.split(":")?.mapNotNull { it.toIntOrNull() }?.takeIf { it.size == 2 }?.let { content.pageOf(it[0], it[1]) } ?: 1
+    }
+    val pager = rememberPagerState(initialPage = (openAt - 1).coerceIn(0, KhatmaPlan.PAGES - 1)) { KhatmaPlan.PAGES }
     val current = pager.currentPage + 1
     val first = remember(current) { content.page(current).firstOrNull() }
     var selected by remember { mutableStateOf<com.ayattla.app.data.Ayah?>(null) }

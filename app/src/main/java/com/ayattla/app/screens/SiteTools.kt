@@ -91,7 +91,7 @@ data class SiteTool(
             SiteTool("hifz-plan", "خطة الحفظ والمراجعة", "خطة الحفظ", "مقطع جديد كل يوم ومراجعة متباعدة لما حفظت", Icons.Outlined.EventRepeat, ToolGroup.Quran, true, "hifz-plan"),
             SiteTool("downloads", "التلاوات المحمّلة", "التحميلات", "حمّل السور واستمع بلا إنترنت", Icons.Outlined.DownloadForOffline, ToolGroup.Quran, true, "downloads"),
             SiteTool("duas", "أدعية من القرآن والسنة", "الأدعية", "مصنفة حسب الحاجة مع المصدر", Icons.Outlined.VolunteerActivism, ToolGroup.Daily, true, "duas"),
-            SiteTool("mushaf", "المصحف بالصفحات", "المصحف", "٦٠٤ صفحات بترقيم مصحف المدينة", Icons.Outlined.AutoStories, ToolGroup.Quran, true, "page/1"),
+            SiteTool("mushaf", "المصحف بالصفحات", "المصحف", "٦٠٤ صفحات بترقيم مصحف المدينة", Icons.Outlined.AutoStories, ToolGroup.Quran, true, "page/0"),
             SiteTool("ruqya", "الرقية الشرعية", "الرقية", "آيات الرقية من القرآن تتلى متتابعة", Icons.Outlined.PlayCircle, ToolGroup.Quran, true, "ruqya"),
             SiteTool("asma-ul-husna", "أسماء الله الحسنى", "الأسماء الحسنى", "بطاقة لكل اسم من الأسماء الحسنى بخلفية حقيقية", Icons.Outlined.Stars, ToolGroup.Quran, true, "asma"),
             SiteTool("hadith", "الأحاديث النبوية حسب الموضوع", "الأحاديث", "أحاديث صحيحة وحسنة بالتخريج والحكم والشرح", Icons.AutoMirrored.Outlined.LibraryBooks, ToolGroup.Hadith, true, "hadith"),
