@@ -96,7 +96,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: ayattla-android-${{ github.run_number }}
           path: out
@@ -147,7 +147,7 @@ jobs:
         mode: [dark, large]
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: ayattla-android-${{ github.run_number }}
           path: out
@@ -178,7 +178,7 @@ jobs:
         api: [26, 28, 30, 33, 35]
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: ayattla-android-${{ github.run_number }}
           path: out
@@ -204,7 +204,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: ayattla-android-${{ github.run_number }}
           path: out
