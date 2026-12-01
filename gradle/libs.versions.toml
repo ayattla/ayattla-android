@@ -33,7 +33,7 @@ glance-appwidget = { group = "androidx.glance", name = "glance-appwidget", versi
 coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 profileinstaller = { group = "androidx.profileinstaller", name = "profileinstaller", version = "1.4.1" }
-json = { group = "org.json", name = "json", version = "20250517" }
+json = { group = "org.json", name = "json", version = "20260814" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
