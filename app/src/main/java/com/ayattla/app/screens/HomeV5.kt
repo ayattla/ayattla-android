@@ -35,6 +35,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.ui.semantics.heading
+import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Route
@@ -151,6 +153,27 @@ enum class HomeSection(val title: String) {
     Quick("الوصول السريع"), Name("اسم الله اليوم"), Dua("دعاء من القرآن"),
 }
 
+/** The home reads as chapters: each groups related sections under one designed heading. */
+enum class HomeChapter(val title: String, val hint: String, val icon: ImageVector) {
+    Worship("عبادتي اليوم", "صلاتك وأذكارك وتسبيحك", Icons.Outlined.TaskAlt),
+    Quran("مع القرآن", "اقرأ واستمع وتابع وردك", Icons.AutoMirrored.Outlined.MenuBook),
+    Discover("زاد اليوم", "اسم ومسابقة ومناسبة", Icons.Outlined.AutoAwesome),
+    Create("اصنع وشارك", "بطاقات ومقاطع جاهزة للنشر", Icons.Outlined.Bolt);
+
+    @Composable fun tone(): Color = LocalBrand.current.let { b -> when (this) { Worship -> b.primaryInk; Quran -> b.teal; Discover -> b.goldInk; Create -> b.accent } }
+
+    companion object {
+        fun of(s: HomeSection): HomeChapter? = when (s) {
+            HomeSection.Tracker, HomeSection.Azkar, HomeSection.Dhikr -> Worship
+            HomeSection.Continue, HomeSection.Journey, HomeSection.Wird, HomeSection.Ayah, HomeSection.Dua -> Quran
+            HomeSection.Name, HomeSection.Quiz, HomeSection.Occasion -> Discover
+            HomeSection.Create, HomeSection.Gallery -> Create
+            else -> null
+        }
+        fun ofTitle(title: String): HomeChapter? = HomeSection.entries.firstOrNull { it.title == title }?.let(::of)
+    }
+}
+
 object HomeLayout {
     /**
      * Home 6: every section in a studied order — the day (prayer, «يومي», prayers logged), shortcuts,
@@ -158,9 +181,11 @@ object HomeLayout {
      * and seasons (quiz, occasions), then making content and every tool.
      */
     val defaultOrder = listOf(
-        HomeSection.Prayer, HomeSection.Today, HomeSection.Tracker, HomeSection.ForYou, HomeSection.Continue,
-        HomeSection.Journey, HomeSection.Wird, HomeSection.Ayah, HomeSection.Azkar, HomeSection.Dhikr, HomeSection.Name, HomeSection.Dua,
-        HomeSection.Quiz, HomeSection.Occasion, HomeSection.Create, HomeSection.Gallery, HomeSection.All,
+        HomeSection.Prayer, HomeSection.Today, HomeSection.ForYou,
+        HomeSection.Azkar, HomeSection.Tracker, HomeSection.Dhikr,                                          // عبادتي اليوم
+        HomeSection.Continue, HomeSection.Journey, HomeSection.Wird, HomeSection.Ayah, HomeSection.Dua,     // مع القرآن
+        HomeSection.Name, HomeSection.Quiz, HomeSection.Occasion,                                           // زاد اليوم
+        HomeSection.Create, HomeSection.Gallery, HomeSection.All,                                           // اصنع وشارك
     )
     /** Only true repeats start hidden: their tools are already in «اختصاراتك». */
     val hiddenByDefault = setOf(HomeSection.Quick, HomeSection.Tools)
@@ -195,11 +220,14 @@ object HomeLayout {
      */
     fun smart(c: Context, shown: List<HomeSection>, hour: Int = java.time.LocalTime.now().hour): List<HomeSection> {
         if (customized(c)) return shown
-        val lift = if (hour in 4..11 || hour in 15..20) HomeSection.Azkar else HomeSection.Continue
-        if (lift !in shown) return shown
-        val after = shown.indexOf(HomeSection.Today).takeIf { it >= 0 } ?: return shown
-        val rest = shown - lift
-        return rest.take(after + 1) + lift + rest.drop(after + 1)
+        // Morning and evening the worship chapter leads (the default); at midday and night the Quran chapter does.
+        if (hour in 4..11 || hour in 15..20) return shown
+        val quran = shown.filter { HomeChapter.of(it) == HomeChapter.Quran }
+        val at = shown.indexOfFirst { HomeChapter.of(it) == HomeChapter.Worship }
+        if (quran.isEmpty() || at < 0) return shown
+        val rest = shown - quran.toSet()
+        val i = rest.indexOfFirst { HomeChapter.of(it) == HomeChapter.Worship }
+        return rest.take(i) + quran + rest.drop(i)
     }
 
     fun save(c: Context, l: List<Pair<HomeSection, Boolean>>) =
@@ -234,7 +262,11 @@ fun HomeScreenV5(nav: NavHostController) {
                     onOk = { com.ayattla.app.data.Welcome.statsNoticeSeen(ctx); notice = false },
                     onOff = { com.ayattla.app.data.Stats.setEnabled(ctx, false); com.ayattla.app.data.Welcome.statsNoticeSeen(ctx); notice = false },
                 )
-                remember(layout) { HomeLayout.smart(ctx, layout.filter { it.second }.map { it.first }) }.forEachIndexed { i, s ->
+                val sections = remember(layout) { HomeLayout.smart(ctx, layout.filter { it.second }.map { it.first }) }
+                sections.forEachIndexed { i, s ->
+                    // A chapter heading opens each run of related sections.
+                    val chapter = HomeChapter.of(s)
+                    if (chapter != null && chapter != sections.getOrNull(i - 1)?.let(HomeChapter::of)) ChapterHeading(chapter)
                     // A light entrance, once per launch: each section rises in turn.
                     var shown by remember { mutableStateOf(false) }
                     LaunchedEffect(Unit) { delay(40L * i.coerceAtMost(6)); shown = true }
@@ -310,10 +342,28 @@ private fun HeaderButton(icon: ImageVector, label: String, onClick: () -> Unit) 
     ) { Icon(icon, null, tint = b.primaryInk, modifier = Modifier.size(21.dp)) }
 }
 
-/** A section title, centred, with a small gold mark on each side and an optional action. */
+/** A section header: icon chip in its chapter's colour, title, one line of help and an optional action. */
 @Composable
 fun CenteredTitle(title: String, action: String? = null, onAction: (() -> Unit)? = null) =
-    com.ayattla.app.ui.components.HomeHead(title, subtitle = homeSubtitle(title), icon = homeIcon(title), action = action, onAction = onAction)
+    com.ayattla.app.ui.components.HomeHead(title, subtitle = homeSubtitle(title), icon = homeIcon(title), action = action, onAction = onAction, tone = HomeChapter.ofTitle(title)?.tone())
+
+/** The designed heading of a home chapter: a gradient icon badge, the title, a hint and a fading rule. */
+@Composable
+private fun ChapterHeading(c: HomeChapter) {
+    val b = LocalBrand.current
+    val tone = c.tone()
+    Row(Modifier.fillMaxWidth().padding(top = 6.dp, start = 4.dp, end = 4.dp).semantics(mergeDescendants = true) { heading() }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Box(
+            Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).background(Brush.linearGradient(listOf(tone, tone.copy(alpha = 0.72f)))),
+            contentAlignment = Alignment.Center,
+        ) { Icon(c.icon, null, tint = Color.White, modifier = Modifier.size(23.dp)) }
+        Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            Text(c.title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold), color = b.ink, maxLines = 1)
+            Text(c.hint, style = MaterialTheme.typography.bodySmall, color = b.muted, maxLines = 1)
+        }
+        Box(Modifier.weight(1f).height(2.dp).clip(CircleShape).background(Brush.horizontalGradient(listOf(tone.copy(alpha = 0.35f), Color.Transparent))))
+    }
+}
 
 /** One icon per home section, so every header carries the same tile. */
 private fun homeIcon(title: String): ImageVector = when {
@@ -341,6 +391,11 @@ private fun homeSubtitle(title: String): String? = when {
     title.startsWith("اختصاراتك") -> "أدواتك المفضلة في مكان واحد"
     title.startsWith("أذكار") -> "تقدمك في أذكار اليوم"
     title.startsWith("دعاء") -> "دعاء جديد كل يوم بنص المصحف"
+    title.startsWith("الورد") -> "وردك اليومي وخطة حفظك"
+    title.startsWith("رحلتي") -> "هدفك اليومي وسلسلة أيامك"
+    title.startsWith("الذكر") -> "سبح من الرئيسية بلمسة"
+    title.startsWith("اسم الله") -> "اسم من الأسماء الحسنى كل يوم"
+    title.startsWith("مسابقة") -> "سؤال قرآني جديد كل يوم"
     else -> null
 }
 
@@ -488,6 +543,18 @@ private fun WirdCard(nav: NavHostController) {
     val hifz = Hifz.plan
     Column(Modifier.fillMaxWidth().surface(b).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         CenteredTitle("الورد والختمة")
+        // No plan yet: one inviting row instead of a tall empty panel.
+        if (plan == null) Row(
+            Modifier.fillMaxWidth().pressable { nav.navigate("khatma") }.surface(b, Surface.Tinted, 16.dp).padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            IconTile(Icons.Outlined.Flag, style = TileStyle.Accent(b.teal), size = 44.dp)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text("ابدأ خطة ختمة", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = b.ink)
+                Text("حدد المدة ويقسمها التطبيق وردا يوميا", style = MaterialTheme.typography.bodySmall, color = b.muted)
+            }
+            Text("ابدأ", style = MaterialTheme.typography.labelLarge, color = Color.White, modifier = Modifier.clip(CircleShape).background(b.teal).padding(horizontal = 16.dp, vertical = 9.dp))
+        } else
         Column(Modifier.fillMaxWidth().surface(b, Surface.Tinted, 16.dp).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val done = plan?.completedDays?.size ?: 0
             val total = plan?.days ?: 0
