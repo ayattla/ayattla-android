@@ -98,8 +98,6 @@ fun MushafScreen(nav: NavHostController, startPage: Int) {
     androidx.compose.runtime.DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
     Column(Modifier.fillMaxSize().background(MushafColors.backdrop()).statusBarsPadding()) {
         AppTopBar(first?.let { "سورة ${content.surah(it.surah).shortName}" } ?: "المصحف", onBack = { nav.popBackStack() }) {
-            IconButton(onClick = { showIndex = true }) { Icon(Icons.AutoMirrored.Filled.MenuBook, "فهرس المصحف") }
-            IconButton(onClick = { hideText = !hideText }) { Icon(if (hideText) Icons.Filled.Visibility else Icons.Filled.VisibilityOff, if (hideText) "أظهر الآيات" else "أخف الآيات لاختبار الحفظ") }
             MushafThemeButton()
             // Play from the top of the page, or pause/resume what is already playing.
             if (Recitation.current != null) IconButton(onClick = { Recitation.toggle() }) {
@@ -127,7 +125,8 @@ fun MushafScreen(nav: NavHostController, startPage: Int) {
                                 val playing = Recitation.current == a.key
                                 // Tap an ayah for its tafsir and actions (same sheet idea as the leading mushaf apps).
                                 val hidden = hideText && a.key !in revealed
-                                withLink(androidx.compose.ui.text.LinkAnnotation.Clickable("ayah:${a.key}") { if (hidden) revealed = revealed + a.key else selected = a }) {
+                                // Explicit link styles: without them Material paints every ayah green and underlined like a web link.
+                                withLink(androidx.compose.ui.text.LinkAnnotation.Clickable("ayah:${a.key}", androidx.compose.ui.text.TextLinkStyles(SpanStyle(textDecoration = androidx.compose.ui.text.style.TextDecoration.None))) { if (hidden) revealed = revealed + a.key else selected = a }) {
                                     withStyle(
                                         if (hidden) SpanStyle(color = androidx.compose.ui.graphics.Color.Transparent, background = b.tint)
                                         else SpanStyle(background = if (playing || selected?.key == a.key) b.tint else androidx.compose.ui.graphics.Color.Transparent)
@@ -162,6 +161,8 @@ fun MushafScreen(nav: NavHostController, startPage: Int) {
             )
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text("الجزء $juz · صفحة ${current - from + 1} من ${to - from + 1}", style = MaterialTheme.typography.labelLarge, color = b.muted, modifier = Modifier.weight(1f))
+                IconButton(onClick = { showIndex = true }) { Icon(Icons.AutoMirrored.Filled.MenuBook, "فهرس المصحف") }
+                IconButton(onClick = { hideText = !hideText }) { Icon(if (hideText) Icons.Filled.Visibility else Icons.Filled.VisibilityOff, if (hideText) "أظهر الآيات" else "أخف الآيات لاختبار الحفظ") }
                 IconButton(onClick = { marks = MushafMarks.toggle(ctx, current) }) {
                     Icon(if (current in marks) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder, if (current in marks) "إزالة علامة الصفحة" else "ضع علامة على الصفحة", tint = MushafColors.gold())
                 }
