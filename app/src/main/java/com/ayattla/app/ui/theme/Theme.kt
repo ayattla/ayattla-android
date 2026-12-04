@@ -149,6 +149,17 @@ fun AyatTheme(mode: ThemeMode = ThemeMode.System, content: @Composable () -> Uni
         ThemeMode.Dark -> true
     }
     val b = if (dark) DarkBrand else LightBrand
+    // Status and navigation bar icons follow the app's own theme, not the phone's: a light app on a
+    // dark-mode phone used to get white icons on a white page.
+    val view = androidx.compose.ui.platform.LocalView.current
+    if (!view.isInEditMode) androidx.compose.runtime.SideEffect {
+        (view.context as? android.app.Activity)?.window?.let { w ->
+            androidx.core.view.WindowCompat.getInsetsController(w, view).apply {
+                isAppearanceLightStatusBars = !dark
+                isAppearanceLightNavigationBars = !dark
+            }
+        }
+    }
     val scheme = if (dark) darkColorScheme(
         primary = b.green, onPrimary = b.onPrimary, secondary = b.accent, background = b.background,
         surface = b.surface, surfaceVariant = b.surface2, onBackground = b.ink, onSurface = b.ink,

@@ -351,7 +351,9 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier, subtitle: String
     Box(modifier.fillMaxWidth().padding(top = 4.dp, bottom = 2.dp)) {
         Column(Modifier.align(Alignment.Center).padding(horizontal = if (trailing != null) 56.dp else 0.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold), color = b.ink, textAlign = TextAlign.Center)
+            Text(title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = b.ink, textAlign = TextAlign.Center)
+            // A short brand-gradient accent ties every section title in the app to the same design.
+            Box(Modifier.width(34.dp).height(4.dp).clip(CircleShape).background(Brush.linearGradient(b.siteGradient)))
             if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = b.muted, textAlign = TextAlign.Center)
         }
         if (trailing != null) Box(Modifier.align(Alignment.CenterEnd)) { trailing() }

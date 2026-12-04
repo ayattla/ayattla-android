@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -160,7 +161,10 @@ private fun Frequent(nav: NavHostController) {
     val b = LocalBrand.current
     val ctx = LocalContext.current
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(if (ToolUsage.hasHistory(ctx)) "الأكثر استخداما" else "وصول سريع", style = MaterialTheme.typography.titleMedium, color = b.ink)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.width(4.dp).height(18.dp).clip(androidx.compose.foundation.shape.CircleShape).background(androidx.compose.ui.graphics.Brush.linearGradient(b.siteGradient)))
+            Text(if (ToolUsage.hasHistory(ctx)) "الأكثر استخداما" else "وصول سريع", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = b.ink)
+        }
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             ToolUsage.top(ctx, 8).forEach { t ->
                 Column(Modifier.width(88.dp).pressable { openTool(nav, ctx, t) }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
