@@ -117,6 +117,7 @@ import com.ayattla.app.ui.components.pageHeadSurface
 import com.ayattla.app.ui.components.patternedScreen
 import com.ayattla.app.ui.components.pressable
 import com.ayattla.app.ui.components.surface
+import androidx.compose.material.icons.outlined.PhotoLibrary
 import com.ayattla.app.ui.theme.Fonts
 import com.ayattla.app.ui.theme.LocalBrand
 import com.ayattla.app.ui.theme.Num
@@ -292,7 +293,7 @@ private fun HomeCreateBento(nav: NavHostController) {
     val b = LocalBrand.current
     val (videos, images) = rememberFeatured()
     Column(Modifier.fillMaxWidth().surface(b).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        com.ayattla.app.ui.components.HomeHead("صناعة المحتوى", subtitle = "مقاطع وبطاقات وحالات جاهزة للنشر", icon = Icons.Outlined.AutoAwesome)
+        com.ayattla.app.ui.components.HomeHead("صناعة المحتوى", subtitle = "مقاطع وبطاقات وحالات جاهزة للنشر", icon = Icons.Outlined.AutoAwesome, tone = b.accent)
         MediaShortcut(
             "مقطع تلاوة بالفيديو", "تظليل الكلمة مع التلاوة وأكثر من ٣٠ قارئا، بخلفية فيديو حقيقية",
             Icons.Filled.SmartDisplay, videos.firstOrNull(), 0, 210.dp, big = true, badge = "MP4",
@@ -564,8 +565,9 @@ private fun HomeMediaGallery(nav: NavHostController) {
         items = MediaLibrary.mix(v, i)
         loading = false
     }
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        SiteSectionHead("خلفيات ومقاطع حقيقية", eyebrow = "المعرض", subtitle = "اضغط أي خلفية لتبدأ بها")
+    // Same card and header as every other home section, in the «اصنع وشارك» chapter colour.
+    Column(Modifier.fillMaxWidth().surface(b).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        com.ayattla.app.ui.components.HomeHead("معرض الخلفيات", subtitle = "اضغط أي خلفية لتبدأ بها", icon = Icons.Outlined.PhotoLibrary, tone = b.accent)
         CategorySelector(cats, cat, { cat = it }, Modifier.padding(horizontal = 0.dp), contentPadding = 0.dp)
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Bottom) {
             if (items.isEmpty()) repeat(5) { i ->
@@ -577,7 +579,7 @@ private fun HomeMediaGallery(nav: NavHostController) {
                 Box(
                     Modifier.width(if (tall) 132.dp else 118.dp).height(if (tall) 236.dp else 158.dp)
                         .pressable { com.ayattla.app.studio.PendingMedia.media = m; nav.navigate(Routes.studioMode(video = m.isVideo)) }
-                        .clip(RoundedCornerShape(18.dp)).background(b.surface2),
+                        .clip(RoundedCornerShape(16.dp)).background(b.surface2),
                 ) {
                     RemoteImage(m.thumbUrl ?: m.previewUrl, Modifier.fillMaxSize(), maxWidth = 400)
                     if (m.isVideo) Box(
