@@ -57,7 +57,7 @@ object Recitation {
                 override fun onEvents(player: Player, events: Player.Events) = sync(player)
                 override fun onPlayerError(e: PlaybackException) {
                     error = if (!com.ayattla.app.data.Net.isOnline)
-                        "هذه الآيات غير محفوظة على جهازك. حمّلها من «التلاوات المحمّلة» لتسمعها بدون إنترنت."
+                        "هذه الآيات غير محفوظة على جهازك. حملها من «التلاوات المحملة» لتسمعها بدون إنترنت."
                     else "تعذر تشغيل التلاوة. تحقق من اتصال الإنترنت."
                 }
             })

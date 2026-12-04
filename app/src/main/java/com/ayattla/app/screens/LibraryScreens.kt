@@ -130,7 +130,7 @@ fun HadithScreen(nav: NavHostController) {
             failed && items.isEmpty() && !com.ayattla.app.data.Net.isOnline -> Column(Modifier.fillMaxWidth().padding(16.dp)) {
                 com.ayattla.app.ui.components.OfflineNotice(
                     "لا توجد أحاديث محفوظة بعد",
-                    "جهّز التطبيق مرة واحدة عند الاتصال، فتتصفح الأحاديث وتبحث فيها بدون إنترنت.",
+                    "جهز التطبيق مرة واحدة عند الاتصال، فتتصفح الأحاديث وتبحث فيها بدون إنترنت.",
                     action = "طريقة التجهيز",
                 ) { nav.navigate("offline") }
             }
@@ -139,10 +139,10 @@ fun HadithScreen(nav: NavHostController) {
                 Button(onClick = { reset(); page = 1; submitted = submitted + "" }) { Text("إعادة المحاولة") }
             }
             loading && items.isEmpty() -> LoadingState()
-            items.isEmpty() -> EmptyState("لا نتائج", "جرّب كلمة أخرى.")
+            items.isEmpty() -> EmptyState("لا نتائج", "جرب كلمة أخرى.")
             else -> LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 item {
-                    Text(if (fromSaved) "$total حديثًا من المحفوظ على جهازك · صحيح وحسن فقط" else "$total حديثًا · صحيح وحسن فقط", style = MaterialTheme.typography.labelMedium, color = b.muted)
+                    Text(if (fromSaved) "$total حديثا من المحفوظ على جهازك · صحيح وحسن فقط" else "$total حديثا · صحيح وحسن فقط", style = MaterialTheme.typography.labelMedium, color = b.muted)
                 }
                 items(items, key = { it.id + it.url }) { h -> HadithCard(h, nav) }
                 if (items.size < total) item {
@@ -217,7 +217,7 @@ fun HadithCheckScreen(nav: NavHostController) {
             error?.let { Text(it, color = b.goldInk) }
             result?.let { r ->
                 if (savedCheck) Text("بحثنا في الأحاديث المحفوظة على جهازك فقط. للبحث في كل المصادر اتصل بالإنترنت.", style = MaterialTheme.typography.bodySmall, color = b.muted, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth())
-                if (r.isEmpty()) EmptyState("لم نجد هذا النص", "لم نعثر عليه في المصادر المتاحة. لا يعني ذلك حكمًا عليه؛ راجع أهل العلم.")
+                if (r.isEmpty()) EmptyState("لم نجد هذا النص", "لم نعثر عليه في المصادر المتاحة. لا يعني ذلك حكما عليه؛ راجع أهل العلم.")
                 else r.forEach { HadithCard(it, nav) }
             }
         }
@@ -399,14 +399,14 @@ fun KhatmaScreen(nav: NavHostController) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (plan == null) {
                 Text("مدة الختمة", style = MaterialTheme.typography.titleMedium, color = b.ink, modifier = Modifier.fillMaxWidth())
-                FlowChips(KhatmaPlan.presets.map { "$it يومًا" }, "$days يومًا") { days = it.substringBefore(" ").toInt() }
+                FlowChips(KhatmaPlan.presets.map { "$it يوما" }, "$days يوما") { days = it.substringBefore(" ").toInt() }
                 AppCard {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("أبدأ من صفحة $startPage", style = MaterialTheme.typography.bodyLarge, color = b.ink, modifier = Modifier.weight(1f))
-                        TextButton(onClick = { startPage = (startPage - 10).coerceAtLeast(1) }) { Text("−١٠") }
+                        TextButton(onClick = { startPage = (startPage - 10).coerceAtLeast(1) }) { Text("−10") }
                         TextButton(onClick = { if (startPage > 1) startPage -= 1 }) { Text("−") }
                         TextButton(onClick = { if (startPage < KhatmaPlan.PAGES) startPage += 1 }) { Text("+") }
-                        TextButton(onClick = { startPage = (startPage + 10).coerceAtMost(KhatmaPlan.PAGES) }) { Text("+١٠") }
+                        TextButton(onClick = { startPage = (startPage + 10).coerceAtMost(KhatmaPlan.PAGES) }) { Text("+10") }
                     }
                     // Start quickly from the beginning of any juz (the page numbers of the Madinah mushaf).
                     Text("أو ابدأ من بداية جزء", style = MaterialTheme.typography.bodySmall, color = b.muted, modifier = Modifier.padding(top = 4.dp))
@@ -418,11 +418,10 @@ fun KhatmaScreen(nav: NavHostController) {
                     }
                     if (startPage > 1) Text("سورة ${content.surah(content.page(startPage).first().surah).shortName}", style = MaterialTheme.typography.bodySmall, color = b.muted)
                     val p = KhatmaPlan.create(days, startPage, LocalDate.now())
-                    Text("نحو ${String.format(java.util.Locale.US, "%.1f", p.pagesPerDay)} صفحة يوميًا، من صفحة $startPage إلى 604.", style = MaterialTheme.typography.bodySmall, color = b.muted, modifier = Modifier.padding(top = 6.dp))
+                    Text("نحو ${String.format(java.util.Locale.US, "%.1f", p.pagesPerDay)} صفحة يوميا، من صفحة $startPage إلى 604.", style = MaterialTheme.typography.bodySmall, color = b.muted, modifier = Modifier.padding(top = 6.dp))
                 }
-                Button(onClick = { prefs.saveKhatma(KhatmaPlan.create(days, startPage, LocalDate.now()).encode()) }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = b.primary)) {
-                    Text("ابدأ الخطة")
-                }
+                // Same gradient button as every other primary action in the app.
+                com.ayattla.app.ui.components.BrandButton("ابدأ الخطة", Modifier.fillMaxWidth()) { prefs.saveKhatma(KhatmaPlan.create(days, startPage, LocalDate.now()).encode()) }
             } else {
                 val today = plan.dayOn(LocalDate.now()).coerceIn(1, plan.days)
                 EmeraldPanel {
@@ -430,7 +429,7 @@ fun KhatmaScreen(nav: NavHostController) {
                     plan.range(today)?.let { r -> Text("صفحات ${r.first} إلى ${r.last}", style = MaterialTheme.typography.titleMedium, color = b.accent) }
                     Spacer(Modifier.height(8.dp))
                     LinearProgressIndicator(progress = { plan.completedDays.size.toFloat() / plan.days }, color = b.accent, trackColor = b.onPrimary.copy(alpha = 0.2f), modifier = Modifier.fillMaxWidth())
-                    Text("${plan.completedDays.size} من ${plan.days} يومًا · الختام المتوقع ${plan.expectedEnd}", style = MaterialTheme.typography.bodySmall, color = b.onPrimary.copy(alpha = 0.8f), modifier = Modifier.padding(top = 6.dp))
+                    Text("${plan.completedDays.size} من ${plan.days} يوما · الختام المتوقع ${plan.expectedEnd}", style = MaterialTheme.typography.bodySmall, color = b.onPrimary.copy(alpha = 0.8f), modifier = Modifier.padding(top = 6.dp))
                 }
                 // Days before today that are not ticked: the reader is behind the plan.
                 val behind = (1 until today).count { it !in plan.completedDays }
@@ -442,7 +441,7 @@ fun KhatmaScreen(nav: NavHostController) {
                         prefs.saveKhatma(plan.copy(completedDays = if (doneToday) plan.completedDays - today else plan.completedDays + today).encode())
                     }, modifier = Modifier.fillMaxWidth()) { Text(if (doneToday) "أتممت ورد اليوم ✓ (تراجع)" else "أتممت ورد اليوم", color = b.primaryInk) }
                     AppCard {
-                        Text("مقسّمًا على الصلوات", style = MaterialTheme.typography.titleSmall, color = b.ink, modifier = Modifier.fillMaxWidth())
+                        Text("مقسما على الصلوات", style = MaterialTheme.typography.titleSmall, color = b.ink, modifier = Modifier.fillMaxWidth())
                         val names = listOf("بعد الفجر", "بعد الظهر", "بعد العصر", "بعد المغرب", "بعد العشاء")
                         KhatmaPlan.splitOverPrayers(r).forEachIndexed { i, part ->
                             if (part != null) Text("${names[i]}: صفحات ${part.first} - ${part.last}", style = MaterialTheme.typography.bodyMedium, color = b.muted, modifier = Modifier.padding(top = 4.dp))

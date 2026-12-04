@@ -88,11 +88,11 @@ shot hifz-plan
 
 # ── Hadith: search and categories.
 open hadith
-expect "الأحاديث: القائمة" "حديثًا" 20
+expect "الأحاديث: القائمة" "حديثا" 20
 $UI field 0; typeAr "الصلاة"; $UI tap "بحث"
 expect "الأحاديث: نتائج البحث فيها الكلمة" "الصلاة" 20
-expect "الأحاديث: البحث" "حديثًا" 20
-$UI tap "العقيدة"; expect "الأحاديث: تصنيف" "حديثًا" 20
+expect "الأحاديث: البحث" "حديثا" 20
+$UI tap "العقيدة"; expect "الأحاديث: تصنيف" "حديثا" 20
 shot hadith
 open hadith-check
 # Typing Arabic into this multi-line field does not work from the test keyboard; the service itself
@@ -232,7 +232,7 @@ scrollAll; expect "بدون إنترنت: الأدوات حسب ما يعمل" "
 offopen tajweed; pickSurah "البقرة"; expect "بدون إنترنت: التجويد من المحفوظ (البقرة)" "الٓمٓ" 15; shot offline-tajweed
 offopen word-by-word; expect "بدون إنترنت: معاني الكلمات من المحفوظ" "الآية 1" 15
 offopen hadith
-if $UI wait "حديثًا" 10 || $UI wait "لا توجد أحاديث محفوظة" 3; then alive && ok "بدون إنترنت: الأحاديث من المحفوظ" || bad "بدون إنترنت: الأحاديث"; else bad "بدون إنترنت: الأحاديث"; fi
+if $UI wait "حديثا" 10 || $UI wait "لا توجد أحاديث محفوظة" 3; then alive && ok "بدون إنترنت: الأحاديث من المحفوظ" || bad "بدون إنترنت: الأحاديث"; else bad "بدون إنترنت: الأحاديث"; fi
 shot offline-hadith
 offopen hadith-check; expect "بدون إنترنت: التحقق يبحث في المحفوظ" "يبحث في الأحاديث المحفوظة" 8
 offopen radios;  expect "بدون إنترنت: الإذاعات توضح أنها تحتاج إنترنت" "الإذاعات بث مباشر يحتاج إنترنت" 15; shot offline-radios

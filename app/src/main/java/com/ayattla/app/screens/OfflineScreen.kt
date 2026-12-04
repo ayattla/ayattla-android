@@ -80,7 +80,7 @@ fun OfflineScreen(nav: NavHostController, from: String? = null) {
                 }
                 Text(if (online) "أنت متصل بالإنترنت" else "أنت بدون إنترنت الآن", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = Color.White, textAlign = TextAlign.Center)
                 Text(
-                    if (online) "جهّز التطبيق الآن ليعمل كاملا عند انقطاع الاتصال."
+                    if (online) "جهز التطبيق الآن ليعمل كاملا عند انقطاع الاتصال."
                     else "القرآن والأذكار والمواقيت والقبلة والأدوات اليومية تعمل كما هي.",
                     style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.85f), textAlign = TextAlign.Center,
                 )
@@ -93,7 +93,7 @@ fun OfflineScreen(nav: NavHostController, from: String? = null) {
         }
 
         // 2. Preparation.
-        SectionHeader("جهّز التطبيق", subtitle = "يحفظ على جهازك ما تحتاجه الأدوات")
+        SectionHeader("جهز التطبيق", subtitle = "يحفظ على جهازك ما تحتاجه الأدوات")
         AppCard {
             PrepRow(Icons.Outlined.Download, "الأحاديث الصحيحة والحسنة", if (status.hadithCount > 0) "${Num(status.hadithCount)} حديثا محفوظا للتصفح والبحث والتحقق" else "لم تحفظ بعد")
             PrepRow(Icons.Outlined.Download, "التجويد ومعاني الكلمات", if (status.tajweedSurahs > 0) "${Num(status.tajweedSurahs)} سورة بالتجويد و${Num(status.wordSurahs)} بمعاني الكلمات" else "جزء عم والسور المشهورة")
@@ -104,7 +104,7 @@ fun OfflineScreen(nav: NavHostController, from: String? = null) {
                 BrandButton("إيقاف", Modifier.fillMaxWidth(), kind = BtnKind.Ghost) { OfflinePrep.cancel() }
             } else {
                 BrandButton(
-                    if (status.hadithCount > 0) "تحديث الملفات المحفوظة" else "جهّز التطبيق للعمل بدون إنترنت",
+                    if (status.hadithCount > 0) "تحديث الملفات المحفوظة" else "جهز التطبيق للعمل بدون إنترنت",
                     Modifier.fillMaxWidth().padding(top = 8.dp), icon = Icons.Outlined.Download, enabled = online,
                 ) { OfflinePrep.start(ctx) }
                 if (!online) Text("يتطلب التجهيز اتصالا بالإنترنت.", style = MaterialTheme.typography.bodySmall, color = b.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
@@ -115,11 +115,11 @@ fun OfflineScreen(nav: NavHostController, from: String? = null) {
         // 3. Recitations.
         SectionHeader("التلاوات بدون إنترنت", subtitle = "ما تستمع إليه يحفظ تلقائيا")
         AppCard {
-            PrepRow(Icons.Outlined.Headphones, "السور المحمّلة", "${mb(status.recitationBytes)} على جهازك")
+            PrepRow(Icons.Outlined.Headphones, "السور المحملة", "${mb(status.recitationBytes)} على جهازك")
             PrepRow(Icons.Outlined.Headphones, "ما استمعت إليه", "${mb(AudioCache.bytes())} يعاد تشغيله بدون إنترنت")
             val juz = (78..114).toList()
             BrandButton(
-                "حمّل جزء عم بصوت ${reciter.name} (نحو ${Num(OfflinePrep.estimateMb(content, juz))} م.ب)",
+                "حمل جزء عم بصوت ${reciter.name} (نحو ${Num(OfflinePrep.estimateMb(content, juz))} م.ب)",
                 Modifier.fillMaxWidth().padding(top = 8.dp), kind = BtnKind.Gold, enabled = online && !OfflinePrep.running,
             ) { OfflinePrep.downloadRecitations(ctx, content, reciter) }
             BrandButton("اختر السور والقارئ", Modifier.fillMaxWidth().padding(top = 8.dp), kind = BtnKind.Secondary) { nav.navigate("downloads") }
@@ -158,7 +158,7 @@ fun OfflineScreen(nav: NavHostController, from: String? = null) {
             BrandButton(if (confirm) "اضغط مرة أخرى للتأكيد" else "حذف الملفات المحفوظة", Modifier.fillMaxWidth().padding(top = 8.dp), icon = Icons.Outlined.DeleteSweep, kind = BtnKind.Ghost, enabled = !OfflinePrep.running) {
                 if (confirm) { OfflinePrep.clearSaved(ctx); confirm = false } else confirm = true
             }
-            Text("لا يحذف السور المحمّلة ولا محفوظاتك وإعداداتك.", style = MaterialTheme.typography.bodySmall, color = b.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            Text("لا يحذف السور المحملة ولا محفوظاتك وإعداداتك.", style = MaterialTheme.typography.bodySmall, color = b.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         }
     }
 }

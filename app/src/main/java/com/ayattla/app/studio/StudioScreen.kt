@@ -440,7 +440,7 @@ private fun AyatSection(p: Project, update: ((Project) -> Project) -> Unit) {
         }
     }
     BrandButton("أضف آيات من سورة أخرى", Modifier.fillMaxWidth(), icon = Icons.Filled.Add, kind = BtnKind.Secondary) { adding = true }
-    if (p.video && p.ayahCount > ClipEngine.MAX_AYAT) Text("حد المقطع ${ClipEngine.MAX_AYAT} آية؛ تُصدَّر أول ${ClipEngine.MAX_AYAT}.", style = MaterialTheme.typography.bodySmall, color = b.newInk)
+    if (p.video && p.ayahCount > ClipEngine.MAX_AYAT) Text("حد المقطع ${ClipEngine.MAX_AYAT} آية؛ تصدر أول ${ClipEngine.MAX_AYAT}.", style = MaterialTheme.typography.bodySmall, color = b.newInk)
     if (adding) ModalBottomSheet(onDismissRequest = { adding = false }, containerColor = b.surface) {
         LazyColumn(contentPadding = PaddingValues(16.dp)) {
             items(content.surahs, key = { it.id }) { x ->
@@ -574,12 +574,12 @@ private fun TimingSection(p: Project, engine: ClipEngine, reciter: com.ayattla.a
     // Word highlighting: reciters marked ★ have Quran.com word timings.
     val canLight = engine.canHighlight(p, reciter)
     if (reciter.qfId == null) {
-        Text("★ القراء المعلَّمون بنجمة يدعمون تظليل الكلمة مع التلاوة", style = MaterialTheme.typography.bodySmall, color = b.muted)
+        Text("★ القراء المعلمون بنجمة يدعمون تظليل الكلمة مع التلاوة", style = MaterialTheme.typography.bodySmall, color = b.muted)
     } else {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("تظليل الكلمة مع التلاوة", style = MaterialTheme.typography.bodyLarge, color = b.ink)
-                Text(if (canLight) "بتوقيتات Quran.com، تُضاء كل كلمة لحظة نطقها" else "يعمل حين تكون الآيات من سورة واحدة",
+                Text(if (canLight) "بتوقيتات Quran.com، تضاء كل كلمة لحظة نطقها" else "يعمل حين تكون الآيات من سورة واحدة",
                     style = MaterialTheme.typography.bodySmall, color = b.muted)
             }
             androidx.compose.material3.Switch(p.highlight, { v -> update { it.copy(highlight = v) } }, enabled = canLight)
@@ -597,7 +597,7 @@ private fun TimingSection(p: Project, engine: ClipEngine, reciter: com.ayattla.a
             }
         }
     }
-    if (!(p.highlight && canLight)) Text("وقفة بعد كل آية (تُضاف بعد انتهاء التلاوة):", style = MaterialTheme.typography.bodyMedium, color = b.ink)
+    if (!(p.highlight && canLight)) Text("وقفة بعد كل آية (تضاف بعد انتهاء التلاوة):", style = MaterialTheme.typography.bodyMedium, color = b.ink)
     val parts = remember(p.ranges) { engine.parts(p).map { it.first } }
     if (!(p.highlight && canLight)) parts.take(ClipEngine.MAX_AYAT + p.ranges.size).forEach { part ->
         val key = part.keys.first()
@@ -644,7 +644,7 @@ private fun TemplatesSection(current: Style, apply: (Style) -> Unit) {
         }
         BrandButton("احفظ", icon = Icons.Outlined.BookmarkAdd, enabled = name.isNotBlank()) {
             TemplateStore.add(ctx, Template(name.trim(), current)); mine = TemplateStore.mine(ctx); name = ""
-            Toast.makeText(ctx, "حُفظ القالب", Toast.LENGTH_SHORT).show()
+            Toast.makeText(ctx, "حفظ القالب", Toast.LENGTH_SHORT).show()
         }
     }
 }
@@ -694,7 +694,7 @@ private fun ClipExport(p: Project, engine: ClipEngine, reciter: com.ayattla.app.
                 job = scope.launch {
                     runCatching { engine.make(p, reciter) { stage = it } }
                         .onSuccess { result = it }
-                        .onFailure { e -> if (e !is kotlinx.coroutines.CancellationException) error = if (!com.ayattla.app.data.Net.isOnline) "بدون إنترنت يحتاج المقطع تلاوة محمّلة أو استمعت إليها من قبل. حمّل السورة من «التلاوات المحمّلة» أو اتصل بالإنترنت." else "تعذر تجهيز المقطع. تحقق من الإنترنت ثم أعد المحاولة." }
+                        .onFailure { e -> if (e !is kotlinx.coroutines.CancellationException) error = if (!com.ayattla.app.data.Net.isOnline) "بدون إنترنت يحتاج المقطع تلاوة محملة أو استمعت إليها من قبل. حمل السورة من «التلاوات المحملة» أو اتصل بالإنترنت." else "تعذر تجهيز المقطع. تحقق من الإنترنت ثم أعد المحاولة." }
                     stage = null
                 }
             }
@@ -713,7 +713,7 @@ private fun ClipExport(p: Project, engine: ClipEngine, reciter: com.ayattla.app.
                         scope.launch {
                             val uri = withContext(Dispatchers.IO) { ClipEngine.saveToGallery(ctx, f) }
                             if (uri != null) com.ayattla.app.data.Stats.event(ctx, "clip_saved")
-                            Toast.makeText(ctx, if (uri != null) "حُفظ المقطع في الفيديوهات" else "تعذر الحفظ", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(ctx, if (uri != null) "حفظ المقطع في الفيديوهات" else "تعذر الحفظ", Toast.LENGTH_SHORT).show()
                         }
                     }
                     BrandButton("تشغيل", Modifier.weight(1f), icon = Icons.Filled.PlayCircle, kind = BtnKind.Secondary) {
@@ -739,7 +739,7 @@ private fun CardsExport(p: Project, parts: List<Part>, onMedia: Boolean) {
             var n = 0
             withContext(Dispatchers.IO) { made.forEach { f -> android.graphics.BitmapFactory.decodeFile(f.path)?.let { bmp -> if (CardRenderer.saveToGallery(ctx, bmp, f.nameWithoutExtension) != null) n++; bmp.recycle() } } }
             if (n > 0) com.ayattla.app.data.Stats.event(ctx, "design_saved", "ayah-card")
-            Toast.makeText(ctx, "حُفظت $n بطاقة في الصور", Toast.LENGTH_SHORT).show()
+            Toast.makeText(ctx, "حفظت $n بطاقة في الصور", Toast.LENGTH_SHORT).show()
         }
     }
     val storage = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) save() }

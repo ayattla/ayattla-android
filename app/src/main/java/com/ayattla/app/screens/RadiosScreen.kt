@@ -78,7 +78,7 @@ fun RadiosScreen(nav: NavHostController) {
             failed && !com.ayattla.app.data.Net.isOnline -> Column(Modifier.fillMaxWidth().padding(16.dp)) {
                 com.ayattla.app.ui.components.OfflineNotice(
                     "الإذاعات بث مباشر يحتاج إنترنت",
-                    "تعمل تلقائيا عند عودة الاتصال. تقدر الآن تستمع للسور المحمّلة وما استمعت إليه من قبل.",
+                    "تعمل تلقائيا عند عودة الاتصال. تقدر الآن تستمع للسور المحملة وما استمعت إليه من قبل.",
                     action = "التلاوات المحفوظة",
                 ) { nav.navigate("downloads") }
             }

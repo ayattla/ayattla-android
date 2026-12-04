@@ -112,7 +112,7 @@ fun TextCardScreen(nav: NavHostController) {
             scope.launch {
                 val uri = withContext(Dispatchers.IO) { CardRenderer.saveToGallery(ctx, bmp, "ayattla-card-${System.currentTimeMillis()}") }
                 if (uri != null) com.ayattla.app.data.Stats.event(ctx, "design_saved", source)
-                Toast.makeText(ctx, if (uri != null) "حُفظت البطاقة في الصور" else "تعذر الحفظ", Toast.LENGTH_SHORT).show()
+                Toast.makeText(ctx, if (uri != null) "حفظت البطاقة في الصور" else "تعذر الحفظ", Toast.LENGTH_SHORT).show()
             }
         }
     }

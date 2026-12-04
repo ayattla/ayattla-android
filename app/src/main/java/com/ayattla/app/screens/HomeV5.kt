@@ -1122,7 +1122,7 @@ private fun QuickDhikr(nav: NavHostController) {
                         count += 1; prefs.setTasbihCount(phrase, count)
                         vibrate(ctx, strong = count % 33 == 0)
                     }
-                    .semantics { contentDescription = "سبّح: $phrase، العدد $count" },
+                    .semantics { contentDescription = "سبح: $phrase، العدد $count" },
                 contentAlignment = Alignment.Center,
             ) {
                 Text("$count", style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold), color = Color.White)

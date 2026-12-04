@@ -341,7 +341,7 @@ fun TajweedScreen(nav: NavHostController) {
             failed -> block("failed") {
                 if (!com.ayattla.app.data.Net.isOnline) com.ayattla.app.ui.components.OfflineNotice(
                     "هذه السورة غير محفوظة على جهازك",
-                    "السور التي فتحتها من قبل تعمل بدون إنترنت. جهّز جزء عم والسور المشهورة مرة واحدة عند الاتصال.",
+                    "السور التي فتحتها من قبل تعمل بدون إنترنت. جهز جزء عم والسور المشهورة مرة واحدة عند الاتصال.",
                     action = "طريقة التجهيز",
                 ) { nav.navigate("offline") }
                 else AppCard {
@@ -791,7 +791,7 @@ fun MosquesScreen(nav: NavHostController) {
             phase = "searching"; locate()
         }
         when (phase) {
-            "idle" -> Text("خرائط OpenStreetMap، ولا يُحفظ موقعك.", style = MaterialTheme.typography.bodySmall, color = b.muted)
+            "idle" -> Text("خرائط OpenStreetMap، ولا يحفظ موقعك.", style = MaterialTheme.typography.bodySmall, color = b.muted)
             "searching" -> LoadingState(Modifier.height(140.dp))
             "denied" -> {
                 val off = !locationEnabled(ctx)

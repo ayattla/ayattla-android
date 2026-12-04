@@ -151,7 +151,7 @@ fun JourneyScreen(nav: NavHostController) {
             var on by remember { mutableStateOf(NotifyStore.load(ctx).journey) }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("ذكّرني إن لم أكمل هدفي", style = MaterialTheme.typography.bodyLarge, color = b.ink, textAlign = TextAlign.Start, modifier = Modifier.fillMaxWidth())
+                    Text("ذكرني إن لم أكمل هدفي", style = MaterialTheme.typography.bodyLarge, color = b.ink, textAlign = TextAlign.Start, modifier = Modifier.fillMaxWidth())
                     Text("الساعة 9 مساء، ولا يصلك إن أكملت هدفك", style = MaterialTheme.typography.bodySmall, color = b.muted, textAlign = TextAlign.Start, modifier = Modifier.fillMaxWidth())
                 }
                 Switch(on, { v ->

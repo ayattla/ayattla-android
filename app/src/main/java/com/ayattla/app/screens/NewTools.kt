@@ -97,7 +97,7 @@ fun KaffarahScreen(nav: NavHostController) {
                 Text("رواه البخاري (1936) ومسلم (1111)", style = MaterialTheme.typography.labelMedium, color = b.primaryInk, modifier = Modifier.padding(top = 4.dp))
             }
         }
-        Text("تقدير أولي للمساعدة، والحالات الخاصة يُسأل عنها أهل العلم.", style = MaterialTheme.typography.bodySmall, color = b.muted, modifier = Modifier.fillMaxWidth())
+        Text("تقدير أولي للمساعدة، والحالات الخاصة يسأل عنها أهل العلم.", style = MaterialTheme.typography.bodySmall, color = b.muted, modifier = Modifier.fillMaxWidth())
     }
 }
 
@@ -128,8 +128,8 @@ fun CryptoZakatScreen(nav: NavHostController) {
             }
         }
         if (rows < 10) Chip("أضف عملة", false, { rows++ })
-        NumberField(debts, "ديون حالّة عليك (اختياري)") { debts = it }
-        Text("تُحسب العملات الرقمية المملوكة للتجارة أو الادخار بقيمتها يوم وجوب الزكاة بعد حولان الحول، وفيها ربع العشر (2.5٪). تقدير أولي، والحالات الخاصة يُسأل عنها أهل العلم.",
+        NumberField(debts, "ديون حالة عليك (اختياري)") { debts = it }
+        Text("تحسب العملات الرقمية المملوكة للتجارة أو الادخار بقيمتها يوم وجوب الزكاة بعد حولان الحول، وفيها ربع العشر (2.5٪). تقدير أولي، والحالات الخاصة يسأل عنها أهل العلم.",
             style = MaterialTheme.typography.bodySmall, color = b.muted, modifier = Modifier.fillMaxWidth())
     }
 }

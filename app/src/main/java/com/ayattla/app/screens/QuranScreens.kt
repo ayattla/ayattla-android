@@ -184,7 +184,7 @@ fun QuranIndexScreen(nav: NavHostController) {
                     }
                 }
             }
-            if (surahHits.isEmpty() && ayahHits.isEmpty() && topicHits.isEmpty()) item { EmptyState("لا نتائج", "جرّب كلمة أخرى من الآية، دون تشكيل.") }
+            if (surahHits.isEmpty() && ayahHits.isEmpty() && topicHits.isEmpty()) item { EmptyState("لا نتائج", "جرب كلمة أخرى من الآية، دون تشكيل.") }
             return@LazyColumn
         }
         if (showJuz) {

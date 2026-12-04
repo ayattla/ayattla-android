@@ -390,9 +390,9 @@ fun QiblaScreen(nav: NavHostController) {
                 style = MaterialTheme.typography.titleMedium, color = if (aligned) b.primaryInk else b.ink, textAlign = TextAlign.Center,
             )
             Button(onClick = request, colors = ButtonDefaults.buttonColors(containerColor = b.primary)) {
-                Icon(Icons.Filled.MyLocation, null); Spacer(Modifier.size(8.dp)); Text("حدّث موقعي")
+                Icon(Icons.Filled.MyLocation, null); Spacer(Modifier.size(8.dp)); Text("حدث موقعي")
             }
-            Text("للمعايرة: حرّك الهاتف على شكل 8.", style = MaterialTheme.typography.bodySmall, color = b.muted, textAlign = TextAlign.Center)
+            Text("للمعايرة: حرك الهاتف على شكل 8.", style = MaterialTheme.typography.bodySmall, color = b.muted, textAlign = TextAlign.Center)
         }
     }
 }
@@ -421,12 +421,12 @@ fun HijriScreen(nav: NavHostController) {
             }
             AppCard {
                 Text("الشهر الهجري الحالي", style = MaterialTheme.typography.titleMedium, color = b.ink, modifier = Modifier.fillMaxWidth())
-                Text("${Hijri.months[h.month - 1]}: ${Hijri.monthLength(h.year, h.month)} يومًا", style = MaterialTheme.typography.bodyMedium, color = b.muted)
+                Text("${Hijri.months[h.month - 1]}: ${Hijri.monthLength(h.year, h.month)} يوما", style = MaterialTheme.typography.bodyMedium, color = b.muted)
                 val ramadan = Hijri.toGregorian(Hijri.Date(if (h.month <= 9) h.year else h.year + 1, 9, 1))
                 ramadan?.let { Text("أول رمضان القادم: $it م", style = MaterialTheme.typography.bodyMedium, color = b.muted) }
             }
             HijriMonthGrid(h, onPick = { date = it })
-            Text("تقويم أم القرى، وقد يختلف يومًا عن رؤية الهلال.", style = MaterialTheme.typography.bodySmall, color = b.muted)
+            Text("تقويم أم القرى، وقد يختلف يوما عن رؤية الهلال.", style = MaterialTheme.typography.bodySmall, color = b.muted)
         }
     }
 }
@@ -470,8 +470,8 @@ fun ZakatScreen(nav: NavHostController) {
             Field("g21", "ذهب عيار 21 (جرام)")
             Field("g18", "ذهب عيار 18 (جرام)")
             Field("sv", "فضة (جرام)")
-            Field("rec", "ديون لك مرجوّة السداد")
-            Field("debt", "ديون عليك حالّة")
+            Field("rec", "ديون لك مرجوة السداد")
+            Field("debt", "ديون عليك حالة")
             Text("2.5٪ إذا بلغ النصاب وحال الحول. للحالات الخاصة راجع أهل العلم.", style = MaterialTheme.typography.bodySmall, color = b.muted)
         }
     }
@@ -611,9 +611,9 @@ fun AboutScreen(nav: NavHostController) {
             AppCard {
                 Text("المصادر", style = MaterialTheme.typography.titleMedium, color = b.ink, modifier = Modifier.fillMaxWidth())
                 listOf(
-                    "نص القرآن: الرسم العثماني من مشروع Tanzil، منقول حرفيًا دون تعديل (${content.meta("ayah_count") ?: "6236"} آية).",
+                    "نص القرآن: الرسم العثماني من مشروع Tanzil، منقول حرفيا دون تعديل (${content.meta("ayah_count") ?: "6236"} آية).",
                     "الأذكار: أبواب حصن المسلم.",
-                    "التلاوات: EveryAyah، تُشغَّل مباشرة من مصدرها.",
+                    "التلاوات: EveryAyah، تشغل مباشرة من مصدرها.",
                     "المواقيت والقبلة والتاريخ الهجري: نفس معادلات موقع آيات تتلى، وتقويم أم القرى.",
                     "الخطوط: Amiri Quran وAmiri وIBM Plex Sans Arabic برخصة OFL.",
                 ).forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium, color = b.muted, modifier = Modifier.padding(top = 6.dp)) }
