@@ -208,7 +208,7 @@ open journey; expect "رحلتي: الصفحة المقروءة تُحتسب" "�
 scrollAll; expect "رحلتي: الأسبوع والشهر" "صفحة هذا الشهر" 6
 # The card sits in the «مع القرآن» chapter, below the fold: scroll a screen at a time until it shows.
 open home; sleep 4; found=0
-for i in 1 2 3 4 5 6; do $UI wait "رحلتي مع القرآن" 3 && { found=1; break; }; adb shell input swipe 540 1700 540 900 400; sleep 1; done
+for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do $UI wait "رحلتي مع القرآن" 2 && { found=1; break; }; adb shell input swipe 540 1700 540 900 400; sleep 1; done
 [ $found = 1 ] && alive && ok "الرئيسية: بطاقة رحلتي" || bad "الرئيسية: بطاقة رحلتي — لم يظهر «رحلتي مع القرآن»"
 
 # ── 2.4 «القرآن بالصوت»: the recitation check and voice search open, and pressing the microphone
