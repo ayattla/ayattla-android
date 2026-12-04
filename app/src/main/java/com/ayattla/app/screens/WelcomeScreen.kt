@@ -107,7 +107,6 @@ import com.ayattla.app.notify.NotifyStore
 import com.ayattla.app.notify.Scheduler
 import com.ayattla.app.ui.components.BrandButton
 import com.ayattla.app.ui.components.Radius
-import com.ayattla.app.ui.components.drawIslamicPattern
 import com.ayattla.app.ui.theme.LocalBrand
 import com.ayattla.app.ui.theme.ThemeMode
 
@@ -185,8 +184,8 @@ fun WelcomeFlow(edit: Boolean = false, onFinish: () -> Unit) {
     BackHandler(enabled = step != Step.Hello && step != Step.Done) { back() }
 
     Box(Modifier.fillMaxSize().background(b.background)) {
-        // Calm geometric pattern, fading out towards the content.
-        Canvas(Modifier.fillMaxSize().alpha(if (b.dark) 0.35f else 0.55f)) { drawIslamicPattern(b.primaryInk.copy(alpha = 0.10f)) }
+        // No geometric/star pattern (brand rule): a soft green light from the top corner instead.
+        Box(Modifier.fillMaxSize().background(Brush.radialGradient(listOf(b.green.copy(alpha = if (b.dark) 0.16f else 0.12f), Color.Transparent), center = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f), radius = 1100f)))
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, b.background.copy(alpha = 0.92f), b.background), startY = 0f)))
 
         AnimatedContent(
