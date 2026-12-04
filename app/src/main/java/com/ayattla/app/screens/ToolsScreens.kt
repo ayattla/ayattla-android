@@ -255,9 +255,7 @@ fun PrayerTimesScreen(nav: NavHostController) {
                 }
             }
             Text("المدينة", style = MaterialTheme.typography.titleMedium, color = b.ink, modifier = Modifier.fillMaxWidth())
-            Button(onClick = request, colors = ButtonDefaults.buttonColors(containerColor = b.primary), modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Filled.MyLocation, null); Spacer(Modifier.size(8.dp)); Text("استخدم موقعي")
-            }
+            com.ayattla.app.ui.components.BrandButton("استخدم موقعي", Modifier.fillMaxWidth(), icon = Icons.Filled.MyLocation, onClick = request)
             message?.let { Text(it, color = b.goldInk, style = MaterialTheme.typography.bodySmall) }
             FlowChips(PrayerCity.all.map { it.name }, prefs.cityName) { prefs.setCity(it) }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
@@ -389,9 +387,7 @@ fun QiblaScreen(nav: NavHostController) {
                 },
                 style = MaterialTheme.typography.titleMedium, color = if (aligned) b.primaryInk else b.ink, textAlign = TextAlign.Center,
             )
-            Button(onClick = request, colors = ButtonDefaults.buttonColors(containerColor = b.primary)) {
-                Icon(Icons.Filled.MyLocation, null); Spacer(Modifier.size(8.dp)); Text("حدث موقعي")
-            }
+            com.ayattla.app.ui.components.BrandButton("حدث موقعي", icon = Icons.Filled.MyLocation, onClick = request)
             Text("للمعايرة: حرك الهاتف على شكل 8.", style = MaterialTheme.typography.bodySmall, color = b.muted, textAlign = TextAlign.Center)
         }
     }
