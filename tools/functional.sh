@@ -206,7 +206,10 @@ open status/marriage; expect "الحالات: الزواج" "صممها حالة
 open page/3; sleep 5
 open journey; expect "رحلتي: الصفحة المقروءة تُحتسب" "سلسلتك: يوم واحد" 10; shot journey
 scrollAll; expect "رحلتي: الأسبوع والشهر" "صفحة هذا الشهر" 6
-open home; expect "الرئيسية: بطاقة رحلتي" "رحلتي مع القرآن" 40
+# The card sits in the «مع القرآن» chapter, below the fold: scroll a screen at a time until it shows.
+open home; sleep 4; found=0
+for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do $UI wait "رحلتي مع القرآن" 2 && { found=1; break; }; adb shell input swipe 540 1700 540 900 400; sleep 1; done
+[ $found = 1 ] && alive && ok "الرئيسية: بطاقة رحلتي" || bad "الرئيسية: بطاقة رحلتي — لم يظهر «رحلتي مع القرآن»"
 
 # ── 2.4 «القرآن بالصوت»: the recitation check and voice search open, and pressing the microphone
 # never crashes (the emulator may have no Arabic recognizer; the screen then says so).
