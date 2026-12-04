@@ -318,7 +318,8 @@ private fun AzkarWeekLog(cats: List<com.ayattla.app.data.ZikrCategory>) {
             Row(Modifier.fillMaxWidth()) {
                 Spacer(Modifier.width(64.dp))
                 days.forEach { d ->
-                    Text(d.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale("ar")).take(3),
+                    // Two distinct letters per day (as in «رحلتي»): the locale name cut to 3 gave «الأ» for both الأحد and الأربعاء.
+                    Text(listOf("اث", "ثل", "أر", "خم", "جم", "سب", "أح")[d.dayOfWeek.value - 1],
                         style = MaterialTheme.typography.labelSmall, color = if (d == today) b.primaryInk else b.muted,
                         textAlign = TextAlign.Center, modifier = Modifier.weight(1f))
                 }
