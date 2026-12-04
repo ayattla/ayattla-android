@@ -435,7 +435,7 @@ fun KhatmaScreen(nav: NavHostController) {
                 val behind = (1 until today).count { it !in plan.completedDays }
                 if (behind > 0 && !plan.isFinished) Text("فاتك ورد $behind ${if (behind == 1) "يوم" else "أيام"}، اضغط اليوم في القائمة عند إتمامه.", style = MaterialTheme.typography.bodyMedium, color = b.goldInk)
                 plan.range(today)?.let { r ->
-                    Button(onClick = { nav.navigate("page/${r.first}") }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = b.primary)) { Text("اقرأ ورد اليوم") }
+                    com.ayattla.app.ui.components.BrandButton("اقرأ ورد اليوم", Modifier.fillMaxWidth()) { nav.navigate("page/${r.first}") }
                     val doneToday = today in plan.completedDays
                     OutlinedButton(onClick = {
                         prefs.saveKhatma(plan.copy(completedDays = if (doneToday) plan.completedDays - today else plan.completedDays + today).encode())

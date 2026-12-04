@@ -787,7 +787,7 @@ fun MosquesScreen(nav: NavHostController) {
         else com.ayattla.app.calc.PrayerCity.named(prefs.cityName)?.let { it.name to (it.lat to it.lng) }
     ToolPage(nav, "المساجد القريبة", "nearby-mosques") {
         SiteSegmented(listOf(1 to "1 كم", 3 to "3 كم", 5 to "5 كم"), radius, { radius = it; if (at != null) search() })
-        BrandButton("حدد موقعي وابحث", Modifier.fillMaxWidth(), icon = Icons.Outlined.MyLocation, kind = BtnKind.Dark, enabled = phase != "searching") {
+        BrandButton("حدد موقعي وابحث", Modifier.fillMaxWidth(), icon = Icons.Outlined.MyLocation, enabled = phase != "searching") {
             phase = "searching"; locate()
         }
         when (phase) {
@@ -943,7 +943,7 @@ fun KidsSurahScreen(nav: NavHostController, surah: Int) {
     ToolPage(nav, "سورة ${s.shortName}") {
         Text("تكرار كل آية", style = MaterialTheme.typography.titleMedium, color = b.ink, modifier = Modifier.fillMaxWidth())
         SiteSegmented(listOf(1 to "مرة", 3 to "3 مرات", 5 to "5 مرات"), repeatEach, { repeatEach = it; sp(ctx).edit().putInt("kids.repeat", it).apply() })
-        BrandButton(if (playing) "إيقاف" else "استمع وكرر", Modifier.fillMaxWidth(), icon = if (playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, kind = BtnKind.Dark) {
+        BrandButton(if (playing) "إيقاف" else "استمع وكرر", Modifier.fillMaxWidth(), icon = if (playing) Icons.Filled.Stop else Icons.Filled.PlayArrow) {
             if (playing) Recitation.stop() else Recitation.play(ctx, content, reciter, surah, 1, repeatEach = repeatEach)
         }
         AppCard {
