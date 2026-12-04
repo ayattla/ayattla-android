@@ -134,7 +134,7 @@ fun TasmeeScreen(nav: NavHostController, startSurah: Int?, startFrom: Int?, star
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text("سورة ${content.surah(surah).shortName} · ${(from)}–${(to)}", style = MaterialTheme.typography.labelLarge, color = b.goldInk)
                 Spacer(Modifier.weight(1f))
-                Chip(if (hidden) "اعرض الآيات" else "أخفِ الآيات", false, { hidden = !hidden })
+                Chip(if (hidden) "اعرض الآيات" else "أخف الآيات", false, { hidden = !hidden })
             }
             val text = buildAnnotatedString {
                 var word = -1
@@ -180,7 +180,7 @@ fun TasmeeScreen(nav: NavHostController, startSurah: Int?, startFrom: Int?, star
                     }
                 }
                 Row(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    BrandButton("سمّع مرة أخرى", Modifier.weight(1f)) { restart() }
+                    BrandButton("سمع مرة أخرى", Modifier.weight(1f)) { restart() }
                     BrandButton("افتح في المصحف", Modifier.weight(1f), kind = BtnKind.Secondary) { nav.navigate(Routes.reader(surah, from)) }
                 }
             }

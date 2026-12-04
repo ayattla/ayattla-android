@@ -55,7 +55,7 @@ object Net {
 /** How much of a tool works without internet. */
 enum class OfflineLevel(val label: String, val hint: String) {
     Full("يعمل بدون إنترنت", "كل ما في هذه الأداة محفوظ في التطبيق"),
-    Saved("يعمل بما حفظته", "يعمل بدون إنترنت بما حمّلته أو فتحته من قبل"),
+    Saved("يعمل بما حفظته", "يعمل بدون إنترنت بما حملته أو فتحته من قبل"),
     Online("يحتاج إنترنت", "هذه الأداة تحتاج اتصالا بالإنترنت"),
 }
 
@@ -168,7 +168,7 @@ object OfflinePrep {
                 else "اكتمل التجهيز إلا بعض الملفات. أعد المحاولة عند اتصال أفضل لإكمالها."
                 c.getSharedPreferences("ayat", Context.MODE_PRIVATE).edit().putLong("offline.prepAt", System.currentTimeMillis()).apply()
             } catch (e: kotlinx.coroutines.CancellationException) {
-                lastResult = "أوقفت التجهيز. ما حُفظ يبقى على جهازك."
+                lastResult = "أوقفت التجهيز. ما حفظ يبقى على جهازك."
                 throw e
             } finally {
                 running = false; stage = ""; version++
@@ -193,10 +193,10 @@ object OfflinePrep {
                     if (!com.ayattla.app.audio.Downloads.download(app, reciter.folder, id, s.ayahCount)) failures++
                 }
                 progress = 1f
-                lastResult = if (failures == 0) "حُمّلت تلاوة $label بصوت ${reciter.name}. تسمعها الآن بدون إنترنت."
-                else "حُمّلت أغلب السور. أعد المحاولة عند اتصال أفضل لإكمال $failures سورة."
+                lastResult = if (failures == 0) "حملت تلاوة $label بصوت ${reciter.name}. تسمعها الآن بدون إنترنت."
+                else "حملت أغلب السور. أعد المحاولة عند اتصال أفضل لإكمال $failures سورة."
             } catch (e: kotlinx.coroutines.CancellationException) {
-                lastResult = "أوقفت التحميل. ما حُمّل يبقى على جهازك."
+                lastResult = "أوقفت التحميل. ما حمل يبقى على جهازك."
                 throw e
             } finally { running = false; stage = ""; version++ }
         }

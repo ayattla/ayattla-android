@@ -107,7 +107,7 @@ fun VoiceSearchScreen(nav: NavHostController) {
         val list = hits
         if (list != null) {
             if (list.isEmpty()) AppCard {
-                Text("لم أجد آية بهذه الكلمات. جرّب أن تقرأ كلمات أكثر بوضوح، أو ابحث بالكتابة.", style = MaterialTheme.typography.bodyMedium, color = b.ink)
+                Text("لم أجد آية بهذه الكلمات. جرب أن تقرأ كلمات أكثر بوضوح، أو ابحث بالكتابة.", style = MaterialTheme.typography.bodyMedium, color = b.ink)
             } else {
                 SectionHeader(if (list.size == 1) "وجدت آية واحدة" else "أقرب الآيات", subtitle = "اضغط على الآية لفتحها في المصحف")
                 list.forEach { h ->

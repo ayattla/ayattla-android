@@ -138,7 +138,7 @@ fun HifzPlanScreen(nav: NavHostController) {
         if (due.isEmpty()) Text("لا مراجعة مستحقة اليوم.", style = MaterialTheme.typography.bodyMedium, color = b.muted)
         due.forEach { r ->
             UnitCard(content, r.unit, nav) {
-                Text("قيّم مراجعتك:", style = MaterialTheme.typography.labelMedium, color = b.muted)
+                Text("قيم مراجعتك:", style = MaterialTheme.typography.labelMedium, color = b.muted)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     BrandButton("صعب", Modifier.weight(1f), kind = BtnKind.Secondary) { Hifz.rate(r, 0) }
                     BrandButton("متوسط", Modifier.weight(1f), kind = BtnKind.Secondary) { Hifz.rate(r, 1) }
@@ -178,7 +178,7 @@ private fun UnitCard(content: ContentStore, u: Hifz.Unit, nav: NavHostController
             modifier = Modifier.padding(vertical = 6.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Chip("افتح في المصحف", false, { nav.navigate(Routes.reader(u.surah, u.from)) })
-            Chip("سمّع بصوتك", false, { nav.navigate(Routes.tasmee(u.surah, u.from, minOf(u.to, u.from + 29))) })
+            Chip("سمع بصوتك", false, { nav.navigate(Routes.tasmee(u.surah, u.from, minOf(u.to, u.from + 29))) })
             Chip("اختبر حفظك", false, { nav.navigate("hifz-test") })
         }
         actions()
@@ -197,15 +197,15 @@ fun DownloadsScreen(nav: NavHostController) {
     val v = Downloads.version
     val size = remember(v, reciter, com.ayattla.app.data.OfflinePrep.version) { Downloads.sizeBytes(ctx) }
     var failed by remember { mutableStateOf<String?>(null) }
-    ToolPage(nav, "التلاوات المحمّلة", "downloads") {
+    ToolPage(nav, "التلاوات المحملة", "downloads") {
         AppCard {
             Text("المساحة المستعملة: ${mb(size)}", style = MaterialTheme.typography.titleMedium, color = b.primaryInk)
-            Text("السور المحمّلة تعمل بدون إنترنت في الاستماع والرقية وتحفيظ الأطفال وصانع المقاطع. وما تستمع إليه يحفظ تلقائيا أيضا.", style = MaterialTheme.typography.bodySmall, color = b.muted)
+            Text("السور المحملة تعمل بدون إنترنت في الاستماع والرقية وتحفيظ الأطفال وصانع المقاطع. وما تستمع إليه يحفظ تلقائيا أيضا.", style = MaterialTheme.typography.bodySmall, color = b.muted)
             if (com.ayattla.app.data.OfflinePrep.running) {
                 Text(com.ayattla.app.data.OfflinePrep.stage, style = MaterialTheme.typography.labelLarge, color = b.primaryInk, modifier = Modifier.padding(top = 8.dp))
                 androidx.compose.material3.LinearProgressIndicator(progress = { com.ayattla.app.data.OfflinePrep.progress }, modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp), color = b.green, trackColor = b.line)
             } else com.ayattla.app.ui.components.BrandButton(
-                "حمّل جزء عم كاملا بصوت ${reciter.name}", Modifier.fillMaxWidth().padding(top = 8.dp),
+                "حمل جزء عم كاملا بصوت ${reciter.name}", Modifier.fillMaxWidth().padding(top = 8.dp),
                 kind = com.ayattla.app.ui.components.BtnKind.Gold, enabled = com.ayattla.app.data.Net.isOnline,
             ) { com.ayattla.app.data.OfflinePrep.downloadRecitations(ctx, content, reciter) }
             com.ayattla.app.data.OfflinePrep.lastResult?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = b.primaryInk, modifier = Modifier.padding(top = 6.dp)) }

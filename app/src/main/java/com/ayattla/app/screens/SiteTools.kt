@@ -89,7 +89,7 @@ data class SiteTool(
             SiteTool("word-by-word", "معاني الكلمات", "معاني الكلمات", "كلمة بكلمة مع التفسير الميسر", Icons.Outlined.Translate, ToolGroup.Quran, true, "word-by-word"),
             SiteTool("hifz-test", "اختبار الحفظ", "اختبار الحفظ", "أخف الكلمات واختبر حفظك", Icons.Outlined.Autorenew, ToolGroup.Quran, true, "hifz-test"),
             SiteTool("hifz-plan", "خطة الحفظ والمراجعة", "خطة الحفظ", "مقطع جديد كل يوم ومراجعة متباعدة لما حفظت", Icons.Outlined.EventRepeat, ToolGroup.Quran, true, "hifz-plan"),
-            SiteTool("downloads", "التلاوات المحمّلة", "التحميلات", "حمّل السور واستمع بلا إنترنت", Icons.Outlined.DownloadForOffline, ToolGroup.Quran, true, "downloads"),
+            SiteTool("downloads", "التلاوات المحملة", "التحميلات", "حمل السور واستمع بلا إنترنت", Icons.Outlined.DownloadForOffline, ToolGroup.Quran, true, "downloads"),
             SiteTool("duas", "أدعية من القرآن والسنة", "الأدعية", "مصنفة حسب الحاجة مع المصدر", Icons.Outlined.VolunteerActivism, ToolGroup.Daily, true, "duas"),
             SiteTool("mushaf", "المصحف بالصفحات", "المصحف", "٦٠٤ صفحات بترقيم مصحف المدينة", Icons.Outlined.AutoStories, ToolGroup.Quran, true, "page/0"),
             SiteTool("ruqya", "الرقية الشرعية", "الرقية", "آيات الرقية من القرآن تتلى متتابعة", Icons.Outlined.PlayCircle, ToolGroup.Quran, true, "ruqya"),

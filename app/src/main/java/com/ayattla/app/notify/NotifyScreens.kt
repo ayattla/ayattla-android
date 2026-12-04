@@ -157,11 +157,11 @@ fun NotificationsScreen(nav: NavHostController) {
         // ── Prayers
         Section("الصلوات") {
             val allOn = NotifyConfig.PRAYERS.all { cfg.prayers[it]?.on == true }
-            SwitchRow("كل الصلوات الخمس", "الشروق ليس صلاة فلا يُرسل له تنبيه", allOn) { v ->
+            SwitchRow("كل الصلوات الخمس", "الشروق ليس صلاة فلا يرسل له تنبيه", allOn) { v ->
                 set { c -> c.copy(prayers = c.prayers.mapValues { it.value.copy(on = v) }) }
             }
             var ongoing by remember { mutableStateOf(PrayerOngoing.enabled(ctx)) }
-            SwitchRow("الصلاة القادمة على شاشة القفل", "عدّ تنازلي هادئ دائم للصلاة القادمة، بلا صوت", ongoing) { v -> ongoing = v; PrayerOngoing.setEnabled(ctx, v) }
+            SwitchRow("الصلاة القادمة على شاشة القفل", "عد تنازلي هادئ دائم للصلاة القادمة، بلا صوت", ongoing) { v -> ongoing = v; PrayerOngoing.setEnabled(ctx, v) }
             var open by remember { mutableStateOf<Prayer?>(null) }
             NotifyConfig.PRAYERS.forEach { p ->
                 val a = cfg.prayers[p] ?: PrayerAlert()
@@ -178,7 +178,7 @@ fun NotificationsScreen(nav: NavHostController) {
                     Choices("تذكير الإقامة بعد الأذان", listOf(0 to "بدون", 10 to "10 د", 15 to "15 د", 20 to "20 د", 25 to "25 د", 30 to "30 د"), a.iqama) { v -> set { c -> c.copy(prayers = c.prayers + (p to a.copy(iqama = v))) } }
                 }
             }
-            Text("يستخدم التنبيه صوت الإشعار في جهازك. لا يشغّل التطبيق أذانا كاملا لأن أندرويد لا يضمن تشغيل صوت طويل من الإشعار في كل الأجهزة.",
+            Text("يستخدم التنبيه صوت الإشعار في جهازك. لا يشغل التطبيق أذانا كاملا لأن أندرويد لا يضمن تشغيل صوت طويل من الإشعار في كل الأجهزة.",
                 style = MaterialTheme.typography.bodySmall, color = b.muted)
             TextButton(onClick = { nav.navigate("prayer-settings") }) { Text("طريقة حساب المواقيت والتعديل اليدوي") }
         }
@@ -214,11 +214,11 @@ fun NotificationsScreen(nav: NavHostController) {
                 cfg.wirdAfter,
             ) { v -> set { it.copy(wirdAfter = v) } }
             if (cfg.wirdAfter == -2 && usual == null) Text("يتعلم التطبيق وقت قراءتك بعد 3 جلسات في المصحف، وإلى ذلك الحين يذكرك بالأوقات اللي تحت", style = MaterialTheme.typography.bodySmall, color = LocalBrand.current.muted, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
-            SwitchRow("ورد الختمة", "${wirdName ?: clock(cfg.khatmaAt)} · عند وجود خطة ختمة ولم تُتم ورد اليوم", cfg.khatma) { v -> set { it.copy(khatma = v) } }
+            SwitchRow("ورد الختمة", "${wirdName ?: clock(cfg.khatmaAt)} · عند وجود خطة ختمة ولم تتم ورد اليوم", cfg.khatma) { v -> set { it.copy(khatma = v) } }
             if (cfg.khatma && wirdName == null) TimeButton("الوقت", cfg.khatmaAt) { v -> set { it.copy(khatmaAt = v) } }
             SwitchRow("الحفظ والمراجعة", "${wirdName ?: clock(cfg.hifzAt)} · عند وجود خطة حفظ", cfg.hifz) { v -> set { it.copy(hifz = v) } }
             if (cfg.hifz && wirdName == null) TimeButton("الوقت", cfg.hifzAt) { v -> set { it.copy(hifzAt = v) } }
-            SwitchRow("هدفي اليومي من القرآن", "${wirdName ?: clock(cfg.journeyAt)} · فقط إن لم تُكمل هدفك اليوم", cfg.journey) { v -> set { it.copy(journey = v) } }
+            SwitchRow("هدفي اليومي من القرآن", "${wirdName ?: clock(cfg.journeyAt)} · فقط إن لم تكمل هدفك اليوم", cfg.journey) { v -> set { it.copy(journey = v) } }
             if (cfg.journey && wirdName == null) TimeButton("الوقت", cfg.journeyAt) { v -> set { it.copy(journeyAt = v) } }
         }
 
@@ -269,12 +269,12 @@ fun NotificationsScreen(nav: NavHostController) {
                 TimeButton("من", cfg.quietFrom) { v -> set { it.copy(quietFrom = v) } }
                 TimeButton("إلى", cfg.quietTo) { v -> set { it.copy(quietTo = v) } }
             }
-            Choices("زر «أجّل» في الإشعار", listOf(5 to "5 د", 10 to "10 د", 15 to "15 د", 30 to "30 د"), cfg.snooze) { v -> set { it.copy(snooze = v) } }
+            Choices("زر «أجل» في الإشعار", listOf(5 to "5 د", 10 to "10 د", 15 to "15 د", 30 to "30 د"), cfg.snooze) { v -> set { it.copy(snooze = v) } }
         }
 
         // ── Scheduled and history
         Section("المجدولة القادمة") {
-            if (upcoming.isEmpty()) Text("فعّل تنبيها لتظهر مواعيده هنا.", color = b.muted)
+            if (upcoming.isEmpty()) Text("فعل تنبيها لتظهر مواعيده هنا.", color = b.muted)
             upcoming.take(15).forEach { a ->
                 Row(Modifier.padding(vertical = 3.dp)) {
                     Text(a.title, style = MaterialTheme.typography.bodyMedium, color = b.ink, modifier = Modifier.weight(1f))
@@ -293,7 +293,7 @@ fun NotificationsScreen(nav: NavHostController) {
                 }
             }
         }
-        Text("تُجدول التنبيهات على جهازك ولا تحتاج بقاء التطبيق مفتوحا، وتُعاد جدولتها بعد إعادة التشغيل وتغيير الوقت أو المنطقة الزمنية.",
+        Text("تجدول التنبيهات على جهازك ولا تحتاج بقاء التطبيق مفتوحا، وتعاد جدولتها بعد إعادة التشغيل وتغيير الوقت أو المنطقة الزمنية.",
             style = MaterialTheme.typography.bodySmall, color = b.muted)
     }
 }

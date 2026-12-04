@@ -184,7 +184,7 @@ fun StatusScreen(nav: NavHostController) {
                 }
             }
             if (today != null && today.items.isNotEmpty()) item { TodayStatus(nav, content, today) }
-            if (all.isEmpty()) item { EmptyState("المحتوى غير متاح", "حدّث التطبيق لتصلك حالات المناسبات", icon = Icons.Outlined.AutoStories) }
+            if (all.isEmpty()) item { EmptyState("المحتوى غير متاح", "حدث التطبيق لتصلك حالات المناسبات", icon = Icons.Outlined.AutoStories) }
             groups.forEach { (g, list) ->
                 item(key = "g-$g") { GroupTitle(g) }
                 list.chunked(2).forEach { row ->

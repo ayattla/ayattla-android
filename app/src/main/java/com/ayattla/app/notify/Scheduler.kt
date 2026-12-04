@@ -162,7 +162,7 @@ object Scheduler {
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setCategory(if (channel in Channels.prayerChannels) NotificationCompat.CATEGORY_REMINDER else NotificationCompat.CATEGORY_RECOMMENDATION)
             .setContentIntent(tap).setAutoCancel(true)
-            .addAction(0, "أجّل ${NotifyStore.load(c).snooze} دقائق", snooze)
+            .addAction(0, "أجل ${NotifyStore.load(c).snooze} دقائق", snooze)
             .build()
         @Suppress("MissingPermission")
         NotificationManagerCompat.from(c).notify(code, n)
