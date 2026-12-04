@@ -31,7 +31,7 @@ shot 00-intro-a intro 0.2
 shot 00-intro-b intro 2
 shot 01-home home 9
 # The whole home, one screen at a time, so the design can be reviewed below the fold.
-for i in b c d e f g h i; do adb shell input swipe 540 1900 540 600 600; sleep 1.5; adb exec-out screencap -p > "shots/01$i-home.png"; done
+for i in b c d e f g h i j k l m n; do adb shell input swipe 540 1900 540 600 600; sleep 1.5; adb exec-out screencap -p > "shots/01$i-home.png"; done
 shot 02-quran quran
 shot 03-reader-baqara-255 reader/2/255
 shot 04-reader-yasin reader/36/1
