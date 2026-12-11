@@ -191,7 +191,13 @@ open quran; scrollAll; alive && ok "فهرس السور: التمرير" || bad 
 # ── Home v5 and the unified search.
 open home; expect "الرئيسية: الصلاة القادمة" "القبلة" 8; expect "الرئيسية: اختصاراتك" "اختصاراتك" 25
 scrollAll; scrollAll; scrollAll; scrollAll; scrollAll
-$UI tap "تخصيص الرئيسية"; sleep 2; expect "الرئيسية: التخصيص" "إعادة الترتيب الافتراضي" 5; shot home-customize; adb shell input keyevent 4
+# Fast flings leave the page still moving: a tap then only stops the scroll. Let it settle, and retry.
+sleep 2; found=0
+# Keep scrolling until the footer button is on screen (the home's length changes with the time of day).
+for i in 1 2 3 4 5 6; do $UI wait "تخصيص الرئيسية" 2 && break; scrollAll; done
+for i in 1 2 3; do $UI tap "تخصيص الرئيسية"; $UI wait "إعادة الترتيب الافتراضي" 4 && { found=1; break; }; sleep 1; done
+[ $found = 1 ] && alive && ok "الرئيسية: التخصيص" || bad "الرئيسية: التخصيص — لم يظهر «إعادة الترتيب الافتراضي»"
+shot home-customize; adb shell input keyevent 4
 open home; $UI tap "الفجر" && alive && ok "الرئيسية: صلواتي اليوم" || bad "الرئيسية: صلواتي اليوم"
 open settings; expect "الإعدادات: الافتتاحية" "الافتتاحية عند فتح التطبيق" 5
 open search; $UI field 0; typeAr "الكهف"; sleep 3; expect "البحث الشامل: نتائج" "سورة الكهف" 6; shot search

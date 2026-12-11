@@ -36,6 +36,9 @@ object CrashReporter {
                 val report = "Ayat Tutla $version\nAndroid ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\n" +
                     "${Build.MANUFACTURER} ${Build.MODEL}\nthread: ${thread.name}\n\n$sw"
                 File(app.filesDir, "last_crash.txt").writeText(report)
+                // For the anonymous count on the next start: only the error type and the app class it came from.
+                val where = e.stackTrace.firstOrNull { it.className.startsWith("com.ayattla") }?.className?.substringAfterLast('.') ?: "system"
+                File(app.filesDir, "crash_pending.txt").writeText("${e.javaClass.simpleName}_$where")
                 app.startActivity(Intent(app, CrashActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
             }
             if (previous != null && thread.name != "main") previous.uncaughtException(thread, e)

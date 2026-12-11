@@ -29,6 +29,11 @@ class AyatApp : Application() {
         com.ayattla.app.data.Net.start(this)
         // Once a week on Wi-Fi (release builds), the offline files are refreshed quietly.
         android.os.Handler(mainLooper).postDelayed({ runCatching { com.ayattla.app.data.OfflinePrep.maybeAuto(this) } }, 8_000)
+        // A crash since the last start is counted anonymously (error type and screen class only).
+        runCatching {
+            val f = java.io.File(filesDir, "crash_pending.txt")
+            if (f.exists()) { com.ayattla.app.data.Stats.event(this, "app_crashed", f.readText()); f.delete() }
+        }
         // Anonymous usage counts (Settings → «الإحصاءات المجهولة»): sent quietly a little after start.
         android.os.Handler(mainLooper).postDelayed({
             kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch { runCatching { com.ayattla.app.data.Stats.flush(this@AyatApp) } }
