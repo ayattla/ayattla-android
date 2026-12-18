@@ -1,0 +1,6 @@
+--------- beginning of main
+12-18 18:50:20.177  9657  9657 I AyatSelfTest: background=null
+12-18 18:50:54.243  9657  9657 I AyatSelfTest: CLIP OK video=false bytes=3023915 durationMs=14133 size=1920x1080 rotation=90 audio=yes took=34066ms
+--------- beginning of main
+12-18 18:50:57.202 10197 10197 I AyatSelfTest: background=https://cdn.pixabay.com/video/2022/08/19/128406-741495445_tiny.mp4
+12-18 18:52:06.082 10197 10197 I AyatSelfTest: CLIP OK video=true bytes=11629603 durationMs=14100 size=1920x1080 rotation=90 audio=yes took=70232ms
