@@ -84,6 +84,13 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/next_step_widget" />
         </receiver>
 
+        <receiver android:name=".widget.KhatmaWidgetReceiver" android:exported="true" android:label="ورد الختمة">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/khatma_widget" />
+        </receiver>
+
         <receiver android:name=".widget.DuaWidgetReceiver" android:exported="true" android:label="دعاء من القرآن">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
