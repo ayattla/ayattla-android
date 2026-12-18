@@ -123,14 +123,22 @@ import java.util.Locale
 
 // ───────────── Shared pieces ─────────────
 
+/** Side margin of tool pages: 16 dp on phones; on tablets and wide windows the content keeps a readable 840 dp column in the middle. */
+@Composable
+fun readableSide(): androidx.compose.ui.unit.Dp {
+    val w = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp
+    return maxOf(16.dp, (w - 840.dp) / 2)
+}
+
 /** A tool page: inline bar, then a scrolling column with the tool's head band. */
 @Composable
 fun ToolPage(nav: NavHostController, title: String, id: String? = null, content: @Composable ColumnScope.() -> Unit) {
     val tool = id?.let { runCatching { SiteTool.byId(it) }.getOrNull() }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         AppTopBar(title, onBack = { nav.popBackStack() }, subtitle = offlineSubtitle(id))
+        val side = readableSide()
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(top = 4.dp, bottom = 32.dp),
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = side).padding(top = 4.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             if (tool != null) OfflineToolNotice(nav, tool.id)
@@ -151,7 +159,7 @@ fun LazyToolPage(nav: NavHostController, title: String, id: String? = null, cont
         AppTopBar(title, onBack = { nav.popBackStack() }, subtitle = offlineSubtitle(id))
         LazyColumn(
             Modifier.fillMaxSize(),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp),
+            contentPadding = readableSide().let { side -> androidx.compose.foundation.layout.PaddingValues(start = side, end = side, top = 4.dp, bottom = 32.dp) },
         ) {
             if (tool != null && !com.ayattla.app.data.Net.isOnline && com.ayattla.app.data.OfflineTools.level(tool.id) == com.ayattla.app.data.OfflineLevel.Online)
                 block("offline-notice") { OfflineToolNotice(nav, tool.id) }
