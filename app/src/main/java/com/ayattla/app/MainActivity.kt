@@ -161,6 +161,11 @@ class MainActivity : ComponentActivity() {
         openTarget(intent)?.let { pendingOpen.value = it }
     }
 
+    override fun onResume() {
+        super.onResume()
+        com.ayattla.app.review.ReviewPrompt.onResume(this)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         enableEdgeToEdge()
