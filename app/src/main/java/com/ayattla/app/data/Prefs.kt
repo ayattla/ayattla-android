@@ -44,7 +44,7 @@ class Prefs(private val context: Context) {
     var clipReciterId by mutableStateOf(sp.getString("clipReciter", "") ?: "")
         private set
 
-    fun saveKhatma(raw: String?) { khatma = raw; sp.edit().putString("khatma", raw).apply() }
+    fun saveKhatma(raw: String?) { khatma = raw; sp.edit().putString("khatma", raw).commit(); com.ayattla.app.widget.KhatmaWidget.refresh(context) }
     fun setReminder(key: String, on: Boolean) {
         when (key) { "remindMorning" -> remindMorning = on; "remindEvening" -> remindEvening = on; "remindAyah" -> remindAyah = on }
         sp.edit().putBoolean(key, on).apply()

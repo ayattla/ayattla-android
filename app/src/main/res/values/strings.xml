@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">آيات تتلى</string>
     <string name="widget_desc">آية اليوم بخط المصحف</string>
+    <string name="khatma_widget_desc">ورد الختمة اليوم وتقدمك</string>
     <string name="next_step_widget_desc">خطوة يومي بعد كل صلاة</string>
     <string name="prayer_widget_desc">الصلاة القادمة ومواقيت اليوم</string>
     <string name="dua_widget_desc">دعاء من القرآن كل يوم بنص المصحف</string>
